@@ -5,447 +5,523 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#061226">
-<title>Do-U.com | Do-U Holdings, Inc.</title>
+<title>Do-U.com | Do-U Holdings Ecosystem Inc.</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --navy:#061226;
+  --blue:#102744;
+  --turquoise:#00d4df;
+  --light:#d7e8f1;
 }
 
-html { scroll-behavior: smooth; }
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
 
 body {
-  background: #061226;
-  color: white;
-  font-family: Arial, sans-serif;
+  font-family:Arial,sans-serif;
+  background:var(--navy);
+  color:white;
+  line-height:1.6;
 }
 
-header {
-  text-align: center;
-  padding: 45px 20px;
-  background: linear-gradient(135deg,#061226,#123c60,#061226);
-  border-bottom: 2px solid #00d4df;
+/* INTRODUCTION PAGE */
+
+.intro {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:22px;
+  background:radial-gradient(ellipse at center,#123d5b,#061226 72%);
 }
 
-.logo {
-  font-size: 48px;
-  font-weight: bold;
-  color: white;
+.intro img {
+  width:min(100%,1100px);
+  max-height:65vh;
+  object-fit:contain;
 }
 
-.logo span { color: #00d4df; }
-
-header p {
-  margin-top: 12px;
-  color: #c7e9f1;
+.brand {
+  font-size:clamp(22px,4vw,36px);
+  font-weight:bold;
+  margin:15px 0 5px;
 }
 
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding: 18px;
-  background: #0b1d34;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+.positioning {
+  color:var(--light);
+  font-size:clamp(15px,2.5vw,20px);
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
+.domain {
+  font-size:clamp(34px,7vw,60px);
+  font-weight:bold;
+  margin-top:12px;
 }
 
-nav a:hover { color: #00d4df; }
+.domain span { color:var(--turquoise); }
 
-.hero {
-  min-height: 430px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 45px 20px;
-  background:
-    radial-gradient(circle at center,#17617a 0%,#102744 35%,#061226 75%);
-  border-bottom: 1px solid #17617a;
-}
-
-.hero-content { max-width: 850px; }
-
-.hero h1 {
-  font-size: clamp(35px,6vw,58px);
-  margin-bottom: 22px;
-}
-
-.hero p {
-  font-size: 19px;
-  line-height: 1.8;
-  color: #d2dfeb;
+.slogan {
+  color:var(--turquoise);
+  font-weight:bold;
+  font-size:clamp(15px,2.5vw,20px);
 }
 
 .enter {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 15px 28px;
-  background: #00aebd;
-  color: #061226;
-  border-radius: 6px;
-  font-weight: bold;
-  text-decoration: none;
+  margin-top:25px;
+  padding:14px 38px;
+  background:var(--turquoise);
+  color:var(--navy);
+  border:0;
+  border-radius:6px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-section { padding: 65px 20px; }
+/* MAIN WEBSITE */
 
-.section-title {
-  text-align: center;
-  color: #00d4df;
-  font-size: 34px;
-  margin-bottom: 18px;
+.website { display:none; }
+.website.show { display:block; }
+
+header {
+  text-align:center;
+  padding:25px 15px;
+  background:#0b1d34;
+  border-bottom:2px solid var(--turquoise);
 }
 
-.section-intro {
-  text-align: center;
-  max-width: 850px;
-  margin: 0 auto 38px;
-  color: #c7d9e8;
-  line-height: 1.8;
+header .brand { margin:0; }
+
+nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  padding:16px;
+  background:#091a30;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+nav a:hover { color:var(--turquoise); }
+
+.hero {
+  text-align:center;
+  padding:85px 20px;
+  background:radial-gradient(ellipse at center,#15506b,#061226 75%);
+}
+
+.hero h1 {
+  font-size:clamp(32px,6vw,58px);
+  line-height:1.2;
+  margin-bottom:20px;
+}
+
+.hero p {
+  max-width:900px;
+  margin:auto;
+  color:var(--light);
+  font-size:18px;
+}
+
+section { padding:65px 20px; }
+
+h2 {
+  color:var(--turquoise);
+  text-align:center;
+  font-size:clamp(26px,4vw,38px);
+  margin-bottom:18px;
+}
+
+.lead {
+  max-width:900px;
+  margin:0 auto 35px;
+  text-align:center;
+  color:var(--light);
+  font-size:17px;
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-  gap: 24px;
-  max-width: 1200px;
-  margin: auto;
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap:20px;
 }
 
 .card {
-  background: #102744;
-  border: 1px solid #17617a;
-  border-radius: 12px;
-  overflow: hidden;
-  text-align: left;
-  transition: transform .25s;
+  background:var(--blue);
+  border:1px solid #17617a;
+  border-radius:12px;
+  padding:25px;
+  transition:transform .2s;
 }
 
-.card:hover { transform: translateY(-5px); }
+.card:hover { transform:translateY(-4px); }
 
-.card-art {
-  height: 170px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(circle,#17617a,#102744 55%,#061226);
-  border-bottom: 1px solid #17617a;
+.symbol {
+  color:var(--turquoise);
+  font-size:35px;
+  margin-bottom:10px;
 }
-
-.card-art span {
-  font-size: 48px;
-  color: #00d4df;
-  text-shadow: 0 0 18px #00d4df;
-}
-
-.card-content { padding: 20px; }
 
 .card h3 {
-  color: #00d4df;
-  margin-bottom: 12px;
-  font-size: 21px;
+  color:var(--turquoise);
+  font-size:21px;
+  margin-bottom:10px;
 }
 
-.card p {
-  color: #d2dfeb;
-  line-height: 1.6;
-  font-size: 15px;
+.card p { color:var(--light); }
+
+.membership { background:#0b1d34; }
+
+.plan {
+  background:var(--blue);
+  border:1px solid #17617a;
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
 }
 
-.card-label {
-  display: inline-block;
-  margin-top: 15px;
-  color: #00d4df;
-  font-size: 13px;
-  font-weight: bold;
+.plan h3 {
+  color:var(--turquoise);
+  margin-bottom:10px;
 }
 
-.membership { background: #0b1d34; }
+.plan p { color:var(--light); }
 
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  max-width: 1100px;
-  margin: 35px auto;
+.note {
+  max-width:850px;
+  margin:25px auto 0;
+  text-align:center;
+  color:var(--light);
 }
 
-.price-card {
-  background: #102744;
-  border: 1px solid #17617a;
-  border-radius: 12px;
-  padding: 28px 18px;
-  text-align: center;
-}
-
-.price-card h3 {
-  color: #00d4df;
-  font-size: 21px;
-}
-
-.price {
-  font-size: 32px;
-  color: #00d4df;
-  margin: 20px 0;
-  font-weight: bold;
-}
-
-.price span {
-  font-size: 15px;
-  color: #d2dfeb;
-}
-
-.price-card p {
-  color: #d2dfeb;
-  line-height: 1.6;
-}
-
-.pricing-note {
-  max-width: 850px;
-  margin: 25px auto 0;
-  text-align: center;
-  color: #b9dce8;
-  line-height: 1.8;
-}
+.about { text-align:center; }
 
 footer {
-  background: #061226;
-  border-top: 2px solid #00d4df;
-  padding: 35px 20px;
-  text-align: center;
-  color: #b9dce8;
-  line-height: 2;
+  text-align:center;
+  padding:35px 20px;
+  border-top:2px solid var(--turquoise);
+  color:var(--light);
 }
 
 @media(max-width:600px) {
-  nav { gap: 14px; }
-  nav a { font-size: 13px; }
+  section { padding:45px 16px; }
+  .hero { padding:60px 18px; }
+  .intro img { max-height:55vh; }
+  nav { gap:12px; }
+  nav a { font-size:13px; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- PAGE ONE: OFFICIAL INTRODUCTION -->
+
+<section class="intro" id="intro">
+
+  <img
+    src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/file_00000000755881f6af7cb17300400131.png"
+    alt="Official Do-U Holdings introduction artwork">
+
+  <div class="brand">
+    Do-U Holdings Ecosystem Inc.
+  </div>
+
+  <div class="positioning">
+    A Opportunity Connection Global Ecosystem.
+  </div>
+
+  <div class="domain">
+    Do-U<span>.com</span>
+  </div>
+
+  <div class="slogan">
+    One World. One Connection. Endless Possibilities.
+  </div>
+
+  <button class="enter" onclick="enterWebsite()">
+    ENTER
+  </button>
+
+</section>
+
+<!-- PAGE TWO: MAIN HOMEPAGE -->
+
+<div class="website" id="website">
+
 <header>
-  <div class="logo">Do-U<span>.com</span></div>
-  <p>Do-U Holdings, Inc.</p>
-  <p>A Opportunity Connection Global Ecosystem</p>
-  <p>One World. One Connection. Endless Possibilities.</p>
+
+  <div class="brand">
+    Do-U Holdings Ecosystem Inc.
+  </div>
+
+  <div class="positioning">
+    A Opportunity Connection Global Ecosystem.
+  </div>
+
+  <div class="domain">
+    Do-U<span>.com</span>
+  </div>
+
+  <div class="slogan">
+    One World. One Connection. Endless Possibilities.
+  </div>
+
 </header>
 
 <nav>
   <a href="#home">Home</a>
   <a href="#divisions">Divisions</a>
   <a href="#membership">Membership</a>
-  <a href="#business">Business</a>
-  <a href="#about">About Us</a>
+  <a href="#business">Business Network</a>
+  <a href="#about">About</a>
 </nav>
 
 <main>
 
-<div class="hero" id="home">
-  <div class="hero-content">
-    <h1>Welcome to Do-U.com</h1>
-    <p>
-      One global ecosystem connecting people,
-      families, communities, businesses,
-      merchants and opportunities worldwide.
-    </p>
-    <a class="enter" href="#divisions">EXPLORE OUR ECOSYSTEM</a>
-  </div>
-</div>
+<!-- ECOSYSTEM INTRODUCTION -->
+
+<section class="hero" id="home">
+
+  <h1>
+    Connections Create Opportunities.
+  </h1>
+
+  <p>
+    Do-U.com is a global connection and opportunity
+    ecosystem designed to bring people, families,
+    communities, independent businesses, merchants,
+    vendors and organizations together through one
+    connected platform.
+  </p>
+
+</section>
+
+<!-- GLOBAL DIVISIONS -->
 
 <section id="divisions">
-  <h2 class="section-title">Explore Our Global Divisions</h2>
-  <p class="section-intro">
-    One platform. Multiple opportunities.
-    Connecting the world through Do-U Holdings.
+
+  <h2>
+    Explore the Do-U Global Ecosystem
+  </h2>
+
+  <p class="lead">
+    One connected ecosystem. Multiple opportunities.
+    Connecting people and businesses across the world.
   </p>
 
   <div class="grid">
 
-    <div class="card">
-      <div class="card-art"><span>◎</span></div>
-      <div class="card-content">
-        <h3>Do-U Membership</h3>
-        <p>Membership options for individuals, families and organizations.</p>
-        <span class="card-label">GLOBAL MEMBERSHIP</span>
-      </div>
-    </div>
+    <article class="card">
+      <div class="symbol">◎</div>
+      <h3>Do-U Membership</h3>
+      <p>
+        Membership access for individuals, families,
+        businesses, merchants and vendors.
+      </p>
+    </article>
 
-    <div class="card" id="business">
-      <div class="card-art"><span>◈</span></div>
-      <div class="card-content">
-        <h3>Global Business Network</h3>
-        <p>Connect buyers, suppliers, merchants and businesses worldwide.</p>
-        <span class="card-label">GLOBAL COMMERCE</span>
-      </div>
-    </div>
+    <article class="card" id="business">
+      <div class="symbol">◈</div>
+      <h3>Global Business Network</h3>
+      <p>
+        Connect buyers, suppliers and businesses.
+        Discover opportunities, communicate, request
+        quotes and coordinate business transactions.
+      </p>
+    </article>
 
-    <div class="card">
-      <div class="card-art"><span>◎</span></div>
-      <div class="card-content">
-        <h3>Do-U Connect</h3>
-        <p>Bring people together through messaging, voice and video communication.</p>
-        <span class="card-label">GLOBAL CONNECTION</span>
-      </div>
-    </div>
+    <article class="card">
+      <div class="symbol">◉</div>
+      <h3>Do-U Connect</h3>
+      <p>
+        Planned messaging, one-to-one and group
+        voice calls, video calls, business meetings
+        and family gatherings.
+      </p>
+    </article>
 
-    <div class="card">
-      <div class="card-art"><span>✧</span></div>
-      <div class="card-content">
-        <h3>Commercial Compliance & Repairs</h3>
-        <p>Connect commercial drivers, fleets and repair facilities.</p>
-        <span class="card-label">WHERE COMMERCIAL COMPLIANCE MEETS THE ROAD</span>
-      </div>
-    </div>
+    <article class="card">
+      <div class="symbol">✧</div>
+      <h3>Commercial Compliance & Repairs</h3>
+      <p>
+        Connect commercial drivers, fleets and
+        independent repair facilities.
+        Where Commercial Compliance Meets the Road.
+      </p>
+    </article>
 
-    <div class="card">
-      <div class="card-art"><span>◇</span></div>
-      <div class="card-content">
-        <h3>Global Marketplace</h3>
-        <p>Discover independent merchants, products and businesses.</p>
-        <span class="card-label">GLOBAL MARKETPLACE</span>
-      </div>
-    </div>
+    <article class="card">
+      <div class="symbol">◇</div>
+      <h3>Global Marketplace</h3>
+      <p>
+        Discover independent merchants, vendors,
+        products and services. Customers connect
+        directly with participating businesses.
+      </p>
+    </article>
 
-    <div class="card">
-      <div class="card-art"><span>◎</span></div>
-      <div class="card-content">
-        <h3>Travel & Vacation</h3>
-        <p>Explore destinations, vacations and travel opportunities.</p>
-        <span class="card-label">EXPLORE THE WORLD</span>
-      </div>
-    </div>
+    <article class="card">
+      <div class="symbol">✈</div>
+      <h3>Travel & Vacation</h3>
+      <p>
+        Discover destinations, vacations, cruises,
+        attractions and travel opportunities.
+      </p>
+    </article>
 
-    <div class="card">
-      <div class="card-art"><span>♡</span></div>
-      <div class="card-content">
-        <h3>Family Connections</h3>
-        <p>Bring families together through meaningful connections.</p>
-        <span class="card-label">FAMILY & COMMUNITY</span>
-      </div>
-    </div>
+    <article class="card">
+      <div class="symbol">♡</div>
+      <h3>Family Connections</h3>
+      <p>
+        Family-oriented connections and planned
+        tools for family access and safety.
+      </p>
+    </article>
 
-    <div class="card">
-      <div class="card-art"><span>✧</span></div>
-      <div class="card-content">
-        <h3>Entertainment</h3>
-        <p>Discover entertainment, attractions and recreational experiences.</p>
-        <span class="card-label">GLOBAL ENTERTAINMENT</span>
-      </div>
-    </div>
+    <article class="card">
+      <div class="symbol">✦</div>
+      <h3>Entertainment & Recreation</h3>
+      <p>
+        Discover entertainment, restaurants,
+        amusement attractions, golf, miniature golf
+        and recreational experiences.
+      </p>
+    </article>
 
-    <div class="card">
-      <div class="card-art"><span>◉</span></div>
-      <div class="card-content">
-        <h3>Transportation Services</h3>
-        <p>Connect transportation, logistics and commercial services.</p>
-        <span class="card-label">GLOBAL TRANSPORTATION</span>
-      </div>
-    </div>
+    <article class="card">
+      <div class="symbol">⌖</div>
+      <h3>Transportation Services</h3>
+      <p>
+        Planned navigation, location-based services
+        and transportation support for personal
+        and commercial vehicles.
+      </p>
+    </article>
 
-    <div class="card">
-      <div class="card-art"><span>◎</span></div>
-      <div class="card-content">
-        <h3>Community Connections</h3>
-        <p>Connect people, organizations and communities around the world.</p>
-        <span class="card-label">ONE GLOBAL COMMUNITY</span>
-      </div>
-    </div>
+    <article class="card">
+      <div class="symbol">◎</div>
+      <h3>Community Connections</h3>
+      <p>
+        Bring people, organizations and communities
+        together through shared interests and
+        worldwide opportunities.
+      </p>
+    </article>
 
   </div>
+
 </section>
+
+<!-- MEMBERSHIP -->
 
 <section class="membership" id="membership">
-  <h2 class="section-title">Do-U Monthly Membership Plans</h2>
-  <p class="section-intro">
-    Flexible membership options with transparent monthly pricing.
+
+  <h2>Membership Options</h2>
+
+  <p class="lead">
+    Monthly and annual membership options for
+    individuals, families, businesses, merchants
+    and vendors.
   </p>
 
-  <div class="pricing-grid">
+  <div class="grid">
 
-    <div class="price-card">
-      <h3>Basic Access</h3>
-      <div class="price">FREE</div>
-      <p>Basic ecosystem browsing and opportunity discovery.</p>
-    </div>
+    <article class="plan">
+      <h3>Individual & Family</h3>
+      <p>
+        Membership options designed for personal
+        and family participation.
+      </p>
+    </article>
 
-    <div class="price-card">
-      <h3>Individual</h3>
-      <div class="price">$9.99 <span>/ month</span></div>
-      <p>Individual membership access and features.</p>
-    </div>
-
-    <div class="price-card">
-      <h3>Family</h3>
-      <div class="price">$14.99 <span>/ month</span></div>
-      <p>Family membership and connection features.</p>
-    </div>
-
-    <div class="price-card">
+    <article class="plan">
       <h3>Business</h3>
-      <div class="price">$29.99 <span>/ month</span></div>
-      <p>Business profiles, networking and discovery.</p>
-    </div>
+      <p>
+        Membership options for companies and
+        independent businesses.
+      </p>
+    </article>
 
-    <div class="price-card">
-      <h3>Merchant</h3>
-      <div class="price">$39.99 <span>/ month</span></div>
-      <p>Merchant visibility and customer connections.</p>
-    </div>
-
-    <div class="price-card">
-      <h3>Vendor / B2B</h3>
-      <div class="price">$59.99 <span>/ month</span></div>
-      <p>Business-to-business networking and opportunities.</p>
-    </div>
-
-    <div class="price-card">
-      <h3>Enterprise</h3>
-      <div class="price">Custom Quote</div>
-      <p>Customized services and enterprise requirements.</p>
-    </div>
+    <article class="plan">
+      <h3>Merchant & Vendor</h3>
+      <p>
+        Membership options for merchants,
+        suppliers and B2B participants.
+      </p>
+    </article>
 
   </div>
 
-  <p class="pricing-note">
-    Membership plans are billed monthly.
-    High-usage services may have separately disclosed charges.
-    Proposed launch prices are subject to operating-cost and
-    usage validation before paid subscriptions are activated.
+  <p class="note">
+    Approved monthly and annual membership fees
+    will be displayed here. Membership pricing
+    does not appear on the introduction page.
   </p>
+
 </section>
 
-<section id="about">
-  <h2 class="section-title">Do-U Holdings, Inc.</h2>
-  <p class="section-intro">
+<!-- COMPANY INFORMATION -->
+
+<section class="about" id="about">
+
+  <h2>Do-U Holdings Ecosystem Inc.</h2>
+
+  <p class="lead">
     Overseeing the Entire Do-U.com Global Ecosystem.
-    <br>
-    Building connections and opportunities across the world.
+    Connecting members with independent businesses,
+    families, communities and opportunities worldwide.
   </p>
-  <p style="text-align:center"><strong>Founder: Johnny Wilson</strong></p>
+
+  <p><strong>Founder: Johnny Wilson</strong></p>
+  <p>Founder & Chief Operator</p>
+
 </section>
 
 </main>
 
 <footer>
-  <h3>Do-U Holdings, Inc.</h3>
-  <p>One World. One Connection. Endless Possibilities.</p>
+
+  <strong>Do-U Holdings Ecosystem Inc.</strong>
+
+  <p>A Opportunity Connection Global Ecosystem.</p>
+
+  <p>
+    Do-U.com — One World. One Connection.
+    Endless Possibilities.
+  </p>
+
   <p>© 2026 Do-U.com</p>
+
 </footer>
+
+</div>
+
+<script>
+function enterWebsite() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("website").classList.add("show");
+  window.scrollTo(0, 0);
+}
+</script>
 
 </body>
 </html>
