@@ -117,20 +117,26 @@ const iconPaths: Record<string, string[]> = {
   ],
 };
 
+
+
 function DivisionIcon({ name }: { name: string }) {
+  const paths = iconPaths[name];
+
+  if (!paths) return null;
+
   return (
     <svg
       viewBox="0 0 24 24"
       className="h-9 w-9"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
       role="img"
       aria-label={`${name} division icon`}
     >
-      {(iconPaths[name] || iconPaths.membership).map((path, index) => (
+      {paths.map((path, index) => (
         <path key={index} d={path} />
       ))}
     </svg>
