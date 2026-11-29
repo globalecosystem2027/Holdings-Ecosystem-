@@ -5,76 +5,134 @@ import { useMemo, useState } from "react";
 
 const divisions = [
   {
-    icon: "🌐",
+    icon: "membership",
     name: "Do-U Global Membership",
-    description:
-      "A connected membership experience for individuals, families, businesses, merchants, and vendors.",
+    description: "A connected membership experience for individuals, families, businesses, merchants, and vendors.",
     features: ["Member profiles", "Membership access", "Personal and business connections"],
   },
   {
-    icon: "🏢",
+    icon: "business",
     name: "Do-U Business Network",
-    description:
-      "Connect buyers, suppliers, businesses, and global business opportunities.",
+    description: "Connect buyers, suppliers, businesses, and global business opportunities.",
     features: ["Business discovery", "Buyer and supplier connections", "Quotes and purchase orders"],
   },
   {
-    icon: "💬",
+    icon: "connect",
     name: "Do-U Connect",
-    description:
-      "A communication hub designed for personal connections and professional relationships.",
+    description: "A communication hub for personal connections and professional relationships.",
     features: ["Private messaging", "Voice communication", "One-to-one and group video calls"],
   },
   {
-    icon: "🚛",
+    icon: "commercial",
     name: "Do-U Commercial Compliance & Repairs",
-    description:
-      "Connect commercial drivers and fleets with independent repair and compliance service providers.",
+    description: "Connect commercial drivers and fleets with independent repair and compliance providers.",
     features: ["Repair provider discovery", "Inspection and repair records", "Do-U Global Compliance Record concept"],
   },
   {
-    icon: "🛍️",
+    icon: "marketplace",
     name: "Do-U Global Marketplace",
-    description:
-      "Discover independent merchants, vendors, products, and services.",
+    description: "Discover independent merchants, vendors, products, and services.",
     features: ["Merchant discovery", "Product and service listings", "Direct customer-to-merchant connections"],
   },
   {
-    icon: "✈️",
+    icon: "travel",
     name: "Do-U Travel & Vacation",
-    description:
-      "Explore destinations, vacations, attractions, and travel experiences.",
+    description: "Explore destinations, vacations, attractions, and travel experiences.",
     features: ["Destination discovery", "Vacation opportunities", "Attractions and experiences"],
   },
   {
-    icon: "👨‍👩‍👧‍👦",
+    icon: "family",
     name: "Do-U Family Connections",
-    description:
-      "Bring families together through communication and shared experiences.",
+    description: "Bring families together through communication and shared experiences.",
     features: ["Family connections", "Group communication", "Family-friendly resources"],
   },
   {
-    icon: "🎬",
+    icon: "entertainment",
     name: "Do-U Entertainment",
-    description:
-      "Discover entertainment, recreation, activities, and experiences.",
+    description: "Discover entertainment, recreation, activities, and experiences.",
     features: ["Entertainment discovery", "Recreation opportunities", "Activity listings"],
   },
   {
-    icon: "🚘",
+    icon: "transport",
     name: "Do-U Transportation Services",
-    description:
-      "Explore transportation resources and connect with service providers.",
+    description: "Explore transportation resources and connect with service providers.",
     features: ["Transportation resources", "Service provider discovery", "Travel support"],
   },
   {
-    icon: "🤝",
+    icon: "community",
     name: "Do-U Community Connections",
-    description:
-      "Connect neighborhoods, communities, organizations, and people around the world.",
+    description: "Connect neighborhoods, communities, organizations, and people around the world.",
     features: ["Community discovery", "Organization connections", "Community opportunities"],
   },
 ];
+
+const iconPaths: Record<string, string[]> = {
+  membership: [
+    "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z",
+    "M3.5 9h17M3.5 15h17",
+    "M12 3c4.4 5 4.4 13 0 18M12 3c-4.4 5-4.4 13 0 18",
+  ],
+  business: [
+    "M4 21V5h10v16M14 9h6v12M2 21h20",
+    "M8 9h2M8 13h2M8 17h2M17 13h1M17 17h1",
+  ],
+  connect: [
+    "M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
+    "M8 10h8M8 13h5",
+  ],
+  commercial: [
+    "M3 7h11v11H3zM14 11h4l3 3v4h-7z",
+    "M7 18a2 2 0 1 0 4 0M16 18a2 2 0 1 0 4 0",
+    "M3 11h11",
+  ],
+  marketplace: [
+    "M4 8h16l-1 13H5L4 8Z",
+    "M8 8a4 4 0 0 1 8 0",
+    "M9 12v2M15 12v2",
+  ],
+  travel: [
+    "M3 13l8-2 2-8 2-1 1 9 5 3-1 2-5-1-3 6-2 1 1-7-8-1z",
+  ],
+  family: [
+    "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+    "M17 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+    "M2.5 20a5.5 5.5 0 0 1 11 0M14 16a4.5 4.5 0 0 1 7.5 3",
+  ],
+  entertainment: [
+    "M4 5h16v14H4z",
+    "M10 9l5 3-5 3z",
+    "M7 2v3M17 2v3",
+  ],
+  transport: [
+    "M5 16l1-7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2l1 7",
+    "M4 16h16v3H4zM7 19v2M17 19v2M7 12h10",
+  ],
+  community: [
+    "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+    "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
+    "M20 8v6M17 11h6",
+  ],
+};
+
+function DivisionIcon({ name }: { name: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-9 w-9"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role="img"
+      aria-label={`${name} division icon`}
+    >
+      {(iconPaths[name] || iconPaths.membership).map((path, index) => (
+        <path key={index} d={path} />
+      ))}
+    </svg>
+  );
+}
 
 export default function Home() {
   const [search, setSearch] = useState("");
@@ -82,7 +140,6 @@ export default function Home() {
 
   const filteredDivisions = useMemo(() => {
     const term = search.toLowerCase().trim();
-
     if (!term) return divisions;
 
     return divisions.filter((division) =>
@@ -99,8 +156,7 @@ export default function Home() {
           <a href="#" className="text-3xl font-extrabold tracking-tight">
             Do-U<span className="text-teal-400">.com</span>
           </a>
-
-          <nav className="flex flex-wrap items-center gap-5 text-sm text-slate-300">
+          <nav className="flex flex-wrap gap-5 text-sm text-slate-300">
             <a href="#about" className="hover:text-teal-300">About</a>
             <a href="#divisions" className="hover:text-teal-300">Divisions</a>
             <a href="#network" className="hover:text-teal-300">Our Network</a>
@@ -108,30 +164,22 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative border-b border-teal-400/20 bg-gradient-to-br from-[#0b2948] via-[#071a30] to-[#061426]">
+      <section className="border-b border-teal-400/20 bg-gradient-to-br from-[#0b2948] via-[#071a30] to-[#061426]">
         <div className="mx-auto max-w-7xl px-5 py-20 text-center md:px-8 md:py-28">
           <p className="mb-5 text-sm font-bold uppercase tracking-[0.25em] text-teal-300">
             Do-U Holdings, Inc.
           </p>
-
           <h1 className="mx-auto max-w-5xl text-4xl font-black leading-tight md:text-6xl">
             A Opportunity Connection Global Ecosystem
           </h1>
-
           <p className="mx-auto mt-7 max-w-3xl text-lg leading-8 text-slate-300">
             Bringing people, families, communities, businesses, merchants,
-            vendors, and opportunities together in one connected global
-            ecosystem.
+            vendors, and opportunities together in one connected global ecosystem.
           </p>
-
-          <p className="mt-7 text-base font-semibold tracking-wide text-teal-300">
+          <p className="mt-7 font-semibold tracking-wide text-teal-300">
             One World. One Connection. Endless Possibilities.
           </p>
-
-          <a
-            href="#divisions"
-            className="mt-9 inline-flex rounded-lg bg-teal-400 px-8 py-4 font-bold text-[#061426] shadow-lg transition hover:bg-teal-300"
-          >
+          <a href="#divisions" className="mt-9 inline-flex rounded-lg bg-teal-400 px-8 py-4 font-bold text-[#061426] transition hover:bg-teal-300">
             Explore Do-U.com
           </a>
         </div>
@@ -142,11 +190,7 @@ export default function Home() {
           <p className="text-sm font-bold uppercase tracking-widest text-teal-300">
             One ecosystem. Many opportunities.
           </p>
-
-          <h2 className="mt-3 text-3xl font-bold md:text-4xl">
-            More Than a Website
-          </h2>
-
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">More Than a Website</h2>
           <p className="mt-6 text-lg leading-8 text-slate-300">
             Do-U.com is being developed as a global connection and opportunity
             ecosystem. Its purpose is to help people, families, communities,
@@ -161,9 +205,7 @@ export default function Home() {
           <p className="text-sm font-bold uppercase tracking-widest text-teal-300">
             Explore the ecosystem
           </p>
-          <h2 className="mt-3 text-3xl font-bold md:text-4xl">
-            The Do-U Divisions
-          </h2>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">The Do-U Divisions</h2>
           <p className="mx-auto mt-4 max-w-2xl text-slate-300">
             Ten connected divisions, each designed around a different area
             of everyday life, business, and opportunity.
@@ -186,39 +228,32 @@ export default function Home() {
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredDivisions.map((division) => {
-            const originalIndex = divisions.findIndex(
-              (item) => item.name === division.name
-            );
+            const index = divisions.findIndex((item) => item.name === division.name);
+            const isOpen = selected === index;
 
             return (
               <article
                 key={division.name}
                 className="flex flex-col rounded-2xl border border-slate-700 bg-[#0b2038] p-6 shadow-lg transition hover:-translate-y-1 hover:border-teal-400/70"
               >
-                <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-teal-400/30 bg-teal-400/10 text-4xl">
-                  <span aria-hidden="true">{division.icon}</span>
+                <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-teal-400/40 bg-teal-400/10 text-teal-300">
+                  <DivisionIcon name={division.icon} />
                 </div>
-
                 <h3 className="text-xl font-bold leading-snug text-teal-300">
                   {division.name}
                 </h3>
-
                 <p className="mt-4 flex-1 leading-7 text-slate-300">
                   {division.description}
                 </p>
-
                 <button
                   type="button"
-                  onClick={() =>
-                    setSelected(selected === originalIndex ? null : originalIndex)
-                  }
+                  onClick={() => setSelected(isOpen ? null : index)}
                   className="mt-6 rounded-lg border border-teal-400 px-5 py-3 font-semibold text-teal-300 transition hover:bg-teal-400 hover:text-[#061426]"
-                  aria-expanded={selected === originalIndex}
+                  aria-expanded={isOpen}
                 >
-                  {selected === originalIndex ? "Close Overview" : "View Overview"}
+                  {isOpen ? "Close Overview" : "View Overview"}
                 </button>
-
-                {selected === originalIndex && (
+                {isOpen && (
                   <div className="mt-5 rounded-xl border border-white/10 bg-[#061426] p-4">
                     <h4 className="font-bold text-white">Planned features</h4>
                     <ul className="mt-3 space-y-2 text-sm text-slate-300">
@@ -273,9 +308,7 @@ export default function Home() {
         <p className="text-2xl font-extrabold">
           Do-U<span className="text-teal-400">.com</span>
         </p>
-        <p className="mt-2 text-sm text-slate-400">
-          Do-U Holdings, Inc.
-        </p>
+        <p className="mt-2 text-sm text-slate-400">Do-U Holdings, Inc.</p>
         <p className="mt-3 text-sm text-slate-500">
           © {new Date().getFullYear()} Do-U Holdings, Inc. All rights reserved.
         </p>
