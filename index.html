@@ -15,11 +15,7 @@
   --light:#d7e8f1;
 }
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+* { box-sizing:border-box; margin:0; padding:0; }
 
 html { scroll-behavior:smooth; }
 
@@ -30,7 +26,7 @@ body {
   line-height:1.6;
 }
 
-/* INTRODUCTION PAGE */
+/* INTRODUCTION PAGE - PRESERVED */
 
 .intro {
   min-height:100vh;
@@ -168,16 +164,27 @@ h2 {
   background:var(--blue);
   border:1px solid #17617a;
   border-radius:12px;
-  padding:25px;
-  transition:transform .2s;
+  padding:18px;
+  overflow:hidden;
+  transition:transform .2s,border-color .2s;
 }
 
-.card:hover { transform:translateY(-4px); }
+.card:hover {
+  transform:translateY(-4px);
+  border-color:var(--turquoise);
+}
 
-.symbol {
-  color:var(--turquoise);
-  font-size:35px;
-  margin-bottom:10px;
+/* DIVISION PHOTOGRAPHS */
+
+.division-picture {
+  width:100%;
+  height:175px;
+  display:block;
+  object-fit:cover;
+  border-radius:9px;
+  border:1px solid #16899b;
+  margin-bottom:17px;
+  background:#0b1d34;
 }
 
 .card h3 {
@@ -227,13 +234,14 @@ footer {
   .intro img { max-height:55vh; }
   nav { gap:12px; }
   nav a { font-size:13px; }
+  .division-picture { height:155px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- PAGE ONE: OFFICIAL INTRODUCTION -->
+<!-- PAGE ONE: OFFICIAL INTRODUCTION - UNCHANGED -->
 
 <section class="intro" id="intro">
 
@@ -268,23 +276,10 @@ footer {
 <div class="website" id="website">
 
 <header>
-
-  <div class="brand">
-    Do-U Holdings Ecosystem Inc.
-  </div>
-
-  <div class="positioning">
-    A Opportunity Connection Global Ecosystem.
-  </div>
-
-  <div class="domain">
-    Do-U<span>.com</span>
-  </div>
-
-  <div class="slogan">
-    One World. One Connection. Endless Possibilities.
-  </div>
-
+  <div class="brand">Do-U Holdings Ecosystem Inc.</div>
+  <div class="positioning">A Opportunity Connection Global Ecosystem.</div>
+  <div class="domain">Do-U<span>.com</span></div>
+  <div class="slogan">One World. One Connection. Endless Possibilities.</div>
 </header>
 
 <nav>
@@ -297,14 +292,8 @@ footer {
 
 <main>
 
-<!-- ECOSYSTEM INTRODUCTION -->
-
 <section class="hero" id="home">
-
-  <h1>
-    Connections Create Opportunities.
-  </h1>
-
+  <h1>Connections Create Opportunities.</h1>
   <p>
     Do-U.com is a global connection and opportunity
     ecosystem designed to bring people, families,
@@ -312,205 +301,165 @@ footer {
     vendors and organizations together through one
     connected platform.
   </p>
-
 </section>
 
-<!-- GLOBAL DIVISIONS -->
+<!-- TEN DIVISIONS WITH PHOTOGRAPHS -->
 
 <section id="divisions">
 
-  <h2>
-    Explore the Do-U Global Ecosystem
-  </h2>
+<h2>Explore the Do-U Global Ecosystem</h2>
 
-  <p class="lead">
-    One connected ecosystem. Multiple opportunities.
-    Connecting people and businesses across the world.
-  </p>
+<p class="lead">
+One connected ecosystem. Multiple opportunities.
+Connecting people and businesses across the world.
+</p>
 
-  <div class="grid">
+<div class="grid">
 
-    <article class="card">
-      <div class="symbol">◎</div>
-      <h3>Do-U Membership</h3>
-      <p>
-        Membership access for individuals, families,
-        businesses, merchants and vendors.
-      </p>
-    </article>
+<article class="card">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&auto=format&fit=crop&q=85"
+alt="People working together representing Do-U Membership">
+<h3>Do-U Membership</h3>
+<p>Membership access for individuals, families, businesses, merchants and vendors.</p>
+</article>
 
-    <article class="card" id="business">
-      <div class="symbol">◈</div>
-      <h3>Global Business Network</h3>
-      <p>
-        Connect buyers, suppliers and businesses.
-        Discover opportunities, communicate, request
-        quotes and coordinate business transactions.
-      </p>
-    </article>
+<article class="card" id="business">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=85"
+alt="Modern global business buildings">
+<h3>Global Business Network</h3>
+<p>Connect buyers, suppliers and businesses. Discover opportunities, communicate, request quotes and coordinate business transactions.</p>
+</article>
 
-    <article class="card">
-      <div class="symbol">◉</div>
-      <h3>Do-U Connect</h3>
-      <p>
-        Planned messaging, one-to-one and group
-        voice calls, video calls, business meetings
-        and family gatherings.
-      </p>
-    </article>
+<article class="card">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=85"
+alt="Digital communication representing Do-U Connect">
+<h3>Do-U Connect</h3>
+<p>Planned messaging, one-to-one and group voice calls, video calls, business meetings and family gatherings.</p>
+</article>
 
-    <article class="card">
-      <div class="symbol">✧</div>
-      <h3>Commercial Compliance & Repairs</h3>
-      <p>
-        Connect commercial drivers, fleets and
-        independent repair facilities.
-        Where Commercial Compliance Meets the Road.
-      </p>
-    </article>
+<article class="card">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&auto=format&fit=crop&q=85"
+alt="Commercial truck representing commercial compliance and repairs">
+<h3>Commercial Compliance & Repairs</h3>
+<p>Connect commercial drivers, fleets and independent repair facilities. Where Commercial Compliance Meets the Road.</p>
+</article>
 
-    <article class="card">
-      <div class="symbol">◇</div>
-      <h3>Global Marketplace</h3>
-      <p>
-        Discover independent merchants, vendors,
-        products and services. Customers connect
-        directly with participating businesses.
-      </p>
-    </article>
+<article class="card">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop&q=85"
+alt="Marketplace products and shopping">
+<h3>Global Marketplace</h3>
+<p>Discover independent merchants, vendors, products and services. Customers connect directly with participating businesses.</p>
+</article>
 
-    <article class="card">
-      <div class="symbol">✈</div>
-      <h3>Travel & Vacation</h3>
-      <p>
-        Discover destinations, vacations, cruises,
-        attractions and travel opportunities.
-      </p>
-    </article>
+<article class="card">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&auto=format&fit=crop&q=85"
+alt="Airplane representing travel and vacation">
+<h3>Travel & Vacation</h3>
+<p>Discover destinations, vacations, cruises, attractions and travel opportunities.</p>
+</article>
 
-    <article class="card">
-      <div class="symbol">♡</div>
-      <h3>Family Connections</h3>
-      <p>
-        Family-oriented connections and planned
-        tools for family access and safety.
-      </p>
-    </article>
+<article class="card">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&auto=format&fit=crop&q=85"
+alt="Family together representing family connections">
+<h3>Family Connections</h3>
+<p>Family-oriented connections and planned tools for family access and safety.</p>
+</article>
 
-    <article class="card">
-      <div class="symbol">✦</div>
-      <h3>Entertainment & Recreation</h3>
-      <p>
-        Discover entertainment, restaurants,
-        amusement attractions, golf, miniature golf
-        and recreational experiences.
-      </p>
-    </article>
+<article class="card">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&auto=format&fit=crop&q=85"
+alt="Entertainment event lights and recreation">
+<h3>Entertainment & Recreation</h3>
+<p>Discover entertainment, restaurants, amusement attractions, golf, miniature golf and recreational experiences.</p>
+</article>
 
-    <article class="card">
-      <div class="symbol">⌖</div>
-      <h3>Transportation Services</h3>
-      <p>
-        Planned navigation, location-based services
-        and transportation support for personal
-        and commercial vehicles.
-      </p>
-    </article>
+<article class="card">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&auto=format&fit=crop&q=85"
+alt="Automobile representing transportation services">
+<h3>Transportation Services</h3>
+<p>Planned navigation, location-based services and transportation support for personal and commercial vehicles.</p>
+</article>
 
-    <article class="card">
-      <div class="symbol">◎</div>
-      <h3>Community Connections</h3>
-      <p>
-        Bring people, organizations and communities
-        together through shared interests and
-        worldwide opportunities.
-      </p>
-    </article>
+<article class="card">
+<img class="division-picture"
+src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&auto=format&fit=crop&q=85"
+alt="People together representing community connections">
+<h3>Community Connections</h3>
+<p>Bring people, organizations and communities together through shared interests and worldwide opportunities.</p>
+</article>
 
-  </div>
-
+</div>
 </section>
 
-<!-- MEMBERSHIP -->
+<!-- MEMBERSHIP - PRICING REMAINS OFF THE INTRODUCTION PAGE -->
 
 <section class="membership" id="membership">
 
-  <h2>Membership Options</h2>
+<h2>Membership Options</h2>
 
-  <p class="lead">
-    Monthly and annual membership options for
-    individuals, families, businesses, merchants
-    and vendors.
-  </p>
+<p class="lead">
+Monthly and annual membership options for
+individuals, families, businesses, merchants
+and vendors.
+</p>
 
-  <div class="grid">
+<div class="grid">
 
-    <article class="plan">
-      <h3>Individual & Family</h3>
-      <p>
-        Membership options designed for personal
-        and family participation.
-      </p>
-    </article>
+<article class="plan">
+<h3>Individual & Family</h3>
+<p>Membership options designed for personal and family participation.</p>
+</article>
 
-    <article class="plan">
-      <h3>Business</h3>
-      <p>
-        Membership options for companies and
-        independent businesses.
-      </p>
-    </article>
+<article class="plan">
+<h3>Business</h3>
+<p>Membership options for companies and independent businesses.</p>
+</article>
 
-    <article class="plan">
-      <h3>Merchant & Vendor</h3>
-      <p>
-        Membership options for merchants,
-        suppliers and B2B participants.
-      </p>
-    </article>
+<article class="plan">
+<h3>Merchant & Vendor</h3>
+<p>Membership options for merchants, suppliers and B2B participants.</p>
+</article>
 
-  </div>
+</div>
 
-  <p class="note">
-    Approved monthly and annual membership fees
-    will be displayed here. Membership pricing
-    does not appear on the introduction page.
-  </p>
+<p class="note">
+Approved monthly and annual membership fees
+will be displayed here. Membership pricing
+does not appear on the introduction page.
+</p>
 
 </section>
 
-<!-- COMPANY INFORMATION -->
-
 <section class="about" id="about">
 
-  <h2>Do-U Holdings Ecosystem Inc.</h2>
+<h2>Do-U Holdings Ecosystem Inc.</h2>
 
-  <p class="lead">
-    Overseeing the Entire Do-U.com Global Ecosystem.
-    Connecting members with independent businesses,
-    families, communities and opportunities worldwide.
-  </p>
+<p class="lead">
+Overseeing the Entire Do-U.com Global Ecosystem.
+Connecting members with independent businesses,
+families, communities and opportunities worldwide.
+</p>
 
-  <p><strong>Founder: Johnny Wilson</strong></p>
-  <p>Founder & Chief Operator</p>
+<p><strong>Founder: Johnny Wilson</strong></p>
+<p>Founder & Chief Operator</p>
 
 </section>
 
 </main>
 
 <footer>
-
-  <strong>Do-U Holdings Ecosystem Inc.</strong>
-
-  <p>A Opportunity Connection Global Ecosystem.</p>
-
-  <p>
-    Do-U.com — One World. One Connection.
-    Endless Possibilities.
-  </p>
-
-  <p>© 2026 Do-U.com</p>
-
+<strong>Do-U Holdings Ecosystem Inc.</strong>
+<p>A Opportunity Connection Global Ecosystem.</p>
+<p>Do-U.com — One World. One Connection. Endless Possibilities.</p>
+<p>© 2026 Do-U.com</p>
 </footer>
 
 </div>
