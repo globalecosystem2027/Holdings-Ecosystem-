@@ -4,96 +4,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Do-U.com | Do-U Holdings, Inc.</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
   background: #07172e;
   color: white;
 }
 
 header {
-  padding: 25px 15px;
-  text-align: center;
   background: #061226;
-  border-bottom: 2px solid #00c9d8;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 2px solid #00d4df;
 }
 
 .logo {
   font-size: 38px;
   font-weight: bold;
-  color: white;
+  letter-spacing: 1px;
 }
 
-.logo span { color: #00d4df; }
-
-header p {
-  color: #b9dce8;
-}
-
-.hero {
-  text-align: center;
-  padding: 75px 20px;
-  background: linear-gradient(145deg, #102e51, #07172e);
-}
-
-.hero h1 {
-  font-size: 38px;
+.logo span {
   color: #00d4df;
 }
 
+header p {
+  color: #b9dce8;
+  margin-top: 8px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 17px;
+  background: #102744;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #00d4df;
+}
+
+.hero {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+  background:
+    linear-gradient(rgba(3,17,38,.78),rgba(3,17,38,.85)),
+    url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  color: #00d4df;
+  margin-bottom: 20px;
+}
+
 .hero p {
-  font-size: 18px;
-  line-height: 1.7;
-  max-width: 700px;
-  margin: 20px auto;
+  font-size: 19px;
+  line-height: 1.8;
 }
 
 .enter {
   display: inline-block;
-  background: #00c9d8;
-  color: #07172e;
+  margin-top: 28px;
   padding: 15px 35px;
-  border-radius: 7px;
-  font-weight: bold;
+  background: #00d4df;
+  color: #07172e;
   text-decoration: none;
-  margin-top: 15px;
+  font-weight: bold;
+  border-radius: 6px;
 }
 
 section {
-  padding: 45px 20px;
+  padding: 55px 20px;
   text-align: center;
 }
 
-h2 { color: #00d4df; }
+.section-title {
+  color: #00d4df;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.section-intro {
+  color: #c6d8e5;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  max-width: 1100px;
-  margin: 30px auto;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: auto;
 }
 
 .card {
   background: #102744;
-  padding: 25px;
   border: 1px solid #17617a;
-  border-radius: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  transition: transform .25s;
 }
 
-.card h3 { color: #00d4df; }
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card h3 {
+  color: #00d4df;
+  margin-bottom: 12px;
+  font-size: 21px;
+}
+
+.card p {
+  color: #d2dfeb;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.card-label {
+  display: inline-block;
+  margin-top: 15px;
+  color: #00d4df;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.membership {
+  background: #102744;
+}
+
+.price {
+  font-size: 40px;
+  color: #00d4df;
+  margin: 20px;
+  font-weight: bold;
+}
 
 footer {
-  text-align: center;
-  padding: 30px 15px;
   background: #061226;
+  border-top: 2px solid #00d4df;
+  padding: 35px 20px;
+  text-align: center;
   color: #b9dce8;
-  border-top: 2px solid #00c9d8;
+  line-height: 2;
+}
+
+@media(max-width:600px) {
+  nav {
+    gap: 14px;
+  }
+  nav a {
+    font-size: 13px;
+  }
 }
 </style>
 </head>
@@ -103,85 +206,158 @@ footer {
 <header>
   <div class="logo">Do-U<span>.com</span></div>
   <p>Do-U Holdings, Inc.</p>
+  <p>A Opportunity Connection Global Ecosystem</p>
   <p>One World. One Connection. Endless Possibilities.</p>
 </header>
 
+<nav>
+  <a href="#home">Home</a>
+  <a href="#divisions">Divisions</a>
+  <a href="#membership">Membership</a>
+  <a href="#business">Business</a>
+  <a href="#about">About Us</a>
+</nav>
+
 <main>
-  <div class="hero">
+
+<div class="hero" id="home">
+  <div class="hero-content">
     <h1>Welcome to Do-U.com</h1>
     <p>
-      A Opportunity Connection Global Ecosystem.
-      Connecting people, families, communities,
-      businesses and opportunities around the world.
+      One global ecosystem connecting people,
+      families, communities, businesses,
+      merchants and opportunities worldwide.
     </p>
-    <a class="enter" href="#divisions">ENTER DO-U.COM</a>
+    <a class="enter" href="#divisions">EXPLORE OUR ECOSYSTEM</a>
   </div>
+</div>
 
-  <section id="divisions">
-    <h2>Explore the Do-U Global Ecosystem</h2>
-    <p>One connected platform. Endless opportunities.</p>
+<section id="divisions">
+  <h2 class="section-title">Explore Our Global Divisions</h2>
+  <p class="section-intro">
+    One platform. Multiple opportunities.
+    Connecting the world through Do-U Holdings.
+  </p>
 
-    <div class="grid">
+  <div class="grid">
 
-      <div class="card">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85" alt="People connecting">
+      <div class="card-content">
         <h3>Do-U Membership</h3>
-        <p>Lifetime membership and global access.</p>
+        <p>Connect with a worldwide community through lifetime membership.</p>
+        <span class="card-label">GLOBAL MEMBERSHIP</span>
       </div>
-
-      <div class="card">
-        <h3>Do-U Business Network</h3>
-        <p>Connect businesses, buyers, suppliers and vendors worldwide.</p>
-      </div>
-
-      <div class="card">
-        <h3>Do-U Connect</h3>
-        <p>Communication, messaging, voice and video connections.</p>
-      </div>
-
-      <div class="card">
-        <h3>Commercial Compliance & Repairs</h3>
-        <p>Connecting commercial drivers, fleets and repair facilities.</p>
-      </div>
-
-      <div class="card">
-        <h3>Global Marketplace</h3>
-        <p>Discover independent businesses and merchants.</p>
-      </div>
-
-      <div class="card">
-        <h3>Travel & Vacation</h3>
-        <p>Discover destinations and travel opportunities.</p>
-      </div>
-
-      <div class="card">
-        <h3>Family Connections</h3>
-        <p>Tools and connections for families.</p>
-      </div>
-
-      <div class="card">
-        <h3>Entertainment</h3>
-        <p>Explore entertainment and recreational opportunities.</p>
-      </div>
-
-      <div class="card">
-        <h3>Transportation Services</h3>
-        <p>Explore transportation connections and services.</p>
-      </div>
-
-      <div class="card">
-        <h3>Community Connections</h3>
-        <p>Bring communities and people together.</p>
-      </div>
-
     </div>
-  </section>
+
+    <div class="card" id="business">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Modern business workspace">
+      <div class="card-content">
+        <h3>Global Business Network</h3>
+        <p>Connect buyers, suppliers, merchants and businesses worldwide.</p>
+        <span class="card-label">GLOBAL COMMERCE</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Digital communication">
+      <div class="card-content">
+        <h3>Do-U Connect</h3>
+        <p>Bring people together through messaging, voice and video communication.</p>
+        <span class="card-label">GLOBAL CONNECTION</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62?auto=format&fit=crop&w=900&q=85" alt="Commercial truck">
+      <div class="card-content">
+        <h3>Commercial Compliance & Repairs</h3>
+        <p>Connect commercial drivers, fleets and repair facilities.</p>
+        <span class="card-label">WHERE COMMERCIAL COMPLIANCE MEETS THE ROAD</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85" alt="Retail marketplace">
+      <div class="card-content">
+        <h3>Global Marketplace</h3>
+        <p>Discover independent merchants, products and businesses.</p>
+        <span class="card-label">GLOBAL MARKETPLACE</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Travel destination">
+      <div class="card-content">
+        <h3>Travel & Vacation</h3>
+        <p>Explore destinations, vacations and travel opportunities.</p>
+        <span class="card-label">EXPLORE THE WORLD</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85" alt="Family together">
+      <div class="card-content">
+        <h3>Family Connections</h3>
+        <p>Bring families together through meaningful connections.</p>
+        <span class="card-label">FAMILY & COMMUNITY</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=85" alt="Live entertainment">
+      <div class="card-content">
+        <h3>Entertainment</h3>
+        <p>Discover entertainment, attractions and recreational experiences.</p>
+        <span class="card-label">GLOBAL ENTERTAINMENT</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=900&q=85" alt="Global shipping and logistics">
+      <div class="card-content">
+        <h3>Transportation Services</h3>
+        <p>Connect transportation, logistics and commercial services.</p>
+        <span class="card-label">GLOBAL TRANSPORTATION</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85" alt="Community gathering">
+      <div class="card-content">
+        <h3>Community Connections</h3>
+        <p>Connect people, organizations and communities around the world.</p>
+        <span class="card-label">ONE GLOBAL COMMUNITY</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="membership" id="membership">
+  <h2 class="section-title">Do-U Lifetime Membership</h2>
+  <p class="section-intro">
+    One membership price for all member categories.
+  </p>
+  <div class="price">$50 USD</div>
+  <p>One-time membership fee. No recurring membership fee.</p>
+</section>
+
+<section id="about">
+  <h2 class="section-title">Do-U Holdings, Inc.</h2>
+  <p class="section-intro">
+    Overseeing the Entire Do-U.com Global Ecosystem.
+    <br>
+    Building connections and opportunities across the world.
+  </p>
+  <p><strong>Founder: Johnny Wilson</strong></p>
+</section>
+
 </main>
 
 <footer>
   <h3>Do-U Holdings, Inc.</h3>
-  <p>Where Commercial Compliance Meets the Road.</p>
   <p>One World. One Connection. Endless Possibilities.</p>
-  <p>Founder: Johnny Wilson</p>
   <p>© 2026 Do-U.com</p>
 </footer>
 
