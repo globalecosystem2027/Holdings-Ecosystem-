@@ -1,22 +1,54 @@
+# 
 # Do-U.com
+## Do-U Holdings, Inc.
 
-## A Opportunity Connection Global
+### A Opportunity Connection Global Ecosystem
 
-**Do-U Holdings, Inc.**
+**One World. One Connection. Endless Possibilities.**
 
-One World. One Connection. Endless Possibilities.
+Do-U.com is a global connection and opportunity ecosystem designed to connect individuals, families, communities, businesses, merchants, vendors, and organizations around the world.
 
-Do-U.com is a global ecosystem designed to connect people, families, communities, businesses, merchants, vendors, and opportunities around the world.
+## Main Platform Divisions
 
-Our mission is to create one connected platform for communication, business networking, commerce, services, travel, and global opportunities.
+1. Do-U Global Membership
+2. Do-U Business Network
+3. Do-U Connect
+4. Do-U Commercial Compliance & Repairs
+5. Do-U Global Marketplace
+6. Do-U Travel & Vacation
+7. Do-U Family Connections
+8. Do-U Entertainment
+9. Do-U Transportation Services
+10. Do-U Community Connections
 
-### Main Divisions
-- Do-U Connect
-- Global Business Network
-- Commercial Compliance & Repairs
-- Family & Community
-- Travel & Entertainment
-- Merchant & Opportunity Network
+## Platform Requirements
 
-### Development Goal
-Build one secure, responsive platform that works across iPhone, Android, tablets, laptops, and desktop computers.
+- iPhone and Android compatibility
+- Laptop and desktop compatibility
+- Tablet compatibility
+- Secure member accounts
+- Business registration and directories
+- Global business-to-business connections
+- Member communication and video calling
+- Privacy and verification controls
+- Responsive design
+
+## Membership
+
+One-time lifetime membership: $50 USD.
+
+No recurring membership fee.
+
+## Commercial Compliance & Repairs
+
+Connecting commercial drivers, fleets, repair facilities, and compliance services.
+
+**Where Commercial Compliance Meets the Road.**
+
+## Development Mission
+
+Build a secure, scalable, user-friendly global ecosystem that connects people and businesses and creates opportunities worldwide.
+
+**Company:** Do-U Holdings, Inc.
+
+**Founder:** Johnny Wilson
