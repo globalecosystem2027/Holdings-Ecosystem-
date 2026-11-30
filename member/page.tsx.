@@ -1,0 +1,131 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createClient } from "../../lib/supabase/client";
+
+type Profile = {
+  display_name: string;
+  account_type: string;
+};
+
+export default function MemberPage() {
+  const router = useRouter();
+
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [message, setMessage] = useState("Loading your member profile...");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadProfile() {
+      try {
+        const supabase = createClient();
+
+        const {
+          data: { user },
+          error: userError
+        } = await supabase.auth.getUser();
+
+        if (userError || !user) {
+          router.replace("/login");
+          return;
+        }
+
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("display_name, account_type")
+          .eq("id", user.id)
+          .single();
+
+        if (!active) return;
+
+        if (error) {
+          setMessage(
+            "Your account is signed in, but the profile database still needs setup."
+          );
+          return;
+        }
+
+        setProfile(data);
+        setMessage("");
+      } catch {
+        if (active) {
+          setMessage("Unable to load your profile. Please try again.");
+        }
+      }
+    }
+
+    loadProfile();
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
+
+  async function signOut() {
+    setBusy(true);
+
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+      router.replace("/login");
+      router.refresh();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <main className="min-h-screen bg-[#061426] px-5 py-12 text-white">
+      <section className="mx-auto max-w-3xl rounded-2xl border border-teal-400/30 bg-[#0b2038] p-7 shadow-xl">
+
+        <Link href="/" className="text-sm text-teal-300">
+          ← Do-U.com
+        </Link>
+
+        <p className="mt-6 text-sm font-bold uppercase tracking-widest text-teal-300">
+          Do-U Global Membership
+        </p>
+
+        <h1 className="mt-2 text-3xl font-black">
+          Member Dashboard
+        </h1>
+
+        {profile ? (
+          <div className="mt-6 rounded-xl bg-[#061426] p-5">
+            <p className="text-sm text-teal-300">
+              Welcome to Do-U.com
+            </p>
+
+            <h2 className="mt-2 text-2xl font-bold">
+              {profile.display_name || "Do-U Member"}
+            </h2>
+
+            <p className="mt-3 text-slate-300">
+              Account type: {profile.account_type}
+            </p>
+
+            <p className="mt-4 text-sm text-slate-400">
+              Your member dashboard is ready for the next development stage.
+            </p>
+          </div>
+        ) : (
+          <p className="mt-5 text-slate-300">{message}</p>
+        )}
+
+        <button
+          onClick={signOut}
+          disabled={busy}
+          className="mt-7 rounded-lg border border-teal-400 px-5 py-3 font-semibold text-teal-300 disabled:opacity-60"
+        >
+          {busy ? "Signing Out..." : "Sign Out"}
+        </button>
+
+      </section>
+    </main>
+  );
+}
