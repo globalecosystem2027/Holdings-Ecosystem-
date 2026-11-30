@@ -5,254 +5,367 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#061226">
-<title>Do-U.com | Do-U Holdings Ecosystem Inc.</title>
+<meta name="description" content="Do-U.com - A Opportunity Connection Global Ecosystem.">
+<title>Do-U.com | Do-U Holdings, Inc.</title>
 
 <style>
 :root {
-  --navy:#061226;
-  --blue:#102744;
-  --turquoise:#00d4df;
-  --light:#d7e8f1;
+  --navy: #061226;
+  --blue: #102744;
+  --turquoise: #00d4df;
+  --light: #d7e8f1;
+  --white: #ffffff;
 }
 
-* { box-sizing:border-box; margin:0; padding:0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html { scroll-behavior:smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  font-family:Arial,sans-serif;
-  background:var(--navy);
-  color:white;
-  line-height:1.6;
+  font-family: Arial, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  line-height: 1.6;
 }
 
-/* OFFICIAL INTRODUCTION PAGE */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* INTRODUCTION */
 
 .intro {
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:22px;
-  background:radial-gradient(ellipse at center,#123d5b,#061226 72%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px;
+  background: radial-gradient(
+    ellipse at center,
+    #123d5b,
+    #061226 72%
+  );
 }
 
 .intro img {
-  width:min(100%,1100px);
-  max-height:65vh;
-  object-fit:contain;
+  width: min(100%, 1100px);
+  max-height: 65vh;
+  object-fit: contain;
 }
 
 .brand {
-  font-size:clamp(22px,4vw,36px);
-  font-weight:bold;
-  margin:15px 0 5px;
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: bold;
+  margin: 15px 0 5px;
 }
 
 .positioning {
-  color:var(--light);
-  font-size:clamp(15px,2.5vw,20px);
+  color: var(--light);
+  font-size: clamp(15px, 2.5vw, 20px);
 }
 
 .domain {
-  font-size:clamp(34px,7vw,60px);
-  font-weight:bold;
-  margin-top:12px;
+  font-size: clamp(34px, 7vw, 60px);
+  font-weight: bold;
+  margin-top: 12px;
 }
 
-.domain span { color:var(--turquoise); }
+.domain span {
+  color: var(--turquoise);
+}
 
 .slogan {
-  color:var(--turquoise);
-  font-weight:bold;
-  font-size:clamp(15px,2.5vw,20px);
+  color: var(--turquoise);
+  font-weight: bold;
+  font-size: clamp(15px, 2.5vw, 20px);
 }
 
 .enter {
-  margin-top:25px;
-  padding:14px 38px;
-  background:var(--turquoise);
-  color:var(--navy);
-  border:0;
-  border-radius:6px;
-  font-size:17px;
-  font-weight:bold;
-  cursor:pointer;
+  margin-top: 25px;
+  padding: 14px 38px;
+  background: var(--turquoise);
+  color: var(--navy);
+  border: 0;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-/* MAIN WEBSITE */
+.enter:hover {
+  background: var(--white);
+}
 
-.website { display:none; }
-.website.show { display:block; }
+/* WEBSITE */
+
+.website {
+  display: none;
+}
+
+.website.show {
+  display: block;
+}
 
 header {
-  text-align:center;
-  padding:25px 15px;
-  background:#0b1d34;
-  border-bottom:2px solid var(--turquoise);
+  text-align: center;
+  padding: 25px 15px;
+  background: #0b1d34;
+  border-bottom: 2px solid var(--turquoise);
 }
 
-header .brand { margin:0; }
+header .brand {
+  margin: 0;
+}
+
+/* NAVIGATION */
 
 nav {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px 24px;
-  padding:16px;
-  background:#091a30;
-  position:sticky;
-  top:0;
-  z-index:10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 16px;
+  background: #091a30;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 nav a {
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: bold;
 }
 
-nav a:hover { color:var(--turquoise); }
+nav a:hover {
+  color: var(--turquoise);
+}
+
+/* HERO */
 
 .hero {
-  text-align:center;
-  padding:85px 20px;
-  background:radial-gradient(ellipse at center,#15506b,#061226 75%);
+  text-align: center;
+  padding: 85px 20px;
+  background: radial-gradient(
+    ellipse at center,
+    #15506b,
+    #061226 75%
+  );
 }
 
 .hero h1 {
-  font-size:clamp(32px,6vw,58px);
-  line-height:1.2;
-  margin-bottom:20px;
+  font-size: clamp(32px, 6vw, 58px);
+  line-height: 1.2;
+  margin-bottom: 20px;
 }
 
 .hero p {
-  max-width:900px;
-  margin:auto;
-  color:var(--light);
-  font-size:18px;
+  max-width: 900px;
+  margin: auto;
+  color: var(--light);
+  font-size: 18px;
 }
 
-section { padding:65px 20px; }
+/* SECTIONS */
+
+section.content-section {
+  padding: 65px 20px;
+}
 
 h2 {
-  color:var(--turquoise);
-  text-align:center;
-  font-size:clamp(26px,4vw,38px);
-  margin-bottom:18px;
+  color: var(--turquoise);
+  text-align: center;
+  font-size: clamp(26px, 4vw, 38px);
+  margin-bottom: 18px;
 }
 
 .lead {
-  max-width:900px;
-  margin:0 auto 35px;
-  text-align:center;
-  color:var(--light);
-  font-size:17px;
+  max-width: 900px;
+  margin: 0 auto 35px;
+  text-align: center;
+  color: var(--light);
+  font-size: 17px;
 }
 
+/* DIVISION CARDS */
+
 .grid {
-  max-width:1200px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
-  gap:20px;
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 250px), 1fr)
+  );
+  gap: 20px;
 }
 
 .card {
-  background:var(--blue);
-  border:1px solid #17617a;
-  border-radius:12px;
-  padding:18px;
-  overflow:hidden;
-  transition:transform .2s,border-color .2s;
+  background: var(--blue);
+  border: 1px solid #17617a;
+  border-radius: 12px;
+  padding: 18px;
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
 }
 
 .card:hover {
-  transform:translateY(-4px);
-  border-color:var(--turquoise);
+  transform: translateY(-4px);
+  border-color: var(--turquoise);
 }
 
-/* UPLOADED GLOBAL CONNECTION ARTWORK */
-
 .division-picture {
-  width:100%;
-  height:175px;
-  display:block;
-  object-fit:cover;
-  object-position:center;
-  border-radius:9px;
-  border:1px solid #16899b;
-  margin-bottom:17px;
-  background:#0b1d34;
+  width: 100%;
+  height: 175px;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 9px;
+  border: 1px solid #16899b;
+  margin-bottom: 17px;
+  background: #0b1d34;
 }
 
 .card h3 {
-  color:var(--turquoise);
-  font-size:21px;
-  margin-bottom:10px;
+  color: var(--turquoise);
+  font-size: 21px;
+  margin-bottom: 10px;
 }
 
-.card p { color:var(--light); }
+.card p {
+  color: var(--light);
+}
 
-.membership { background:#0b1d34; }
+/* MEMBERSHIP */
+
+.membership {
+  background: #0b1d34;
+}
 
 .plan {
-  background:var(--blue);
-  border:1px solid #17617a;
-  border-radius:12px;
-  padding:25px;
-  text-align:center;
+  background: var(--blue);
+  border: 1px solid #17617a;
+  border-radius: 12px;
+  padding: 28px 22px;
+  text-align: center;
 }
 
 .plan h3 {
-  color:var(--turquoise);
-  margin-bottom:10px;
+  color: var(--turquoise);
+  font-size: 23px;
+  margin-bottom: 12px;
 }
 
-.plan p { color:var(--light); }
+.plan p {
+  color: var(--light);
+}
+
+.price {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--white);
+  margin: 12px 0 4px;
+}
+
+.price span {
+  font-size: 15px;
+  color: var(--light);
+  font-weight: normal;
+}
+
+.plan-divider {
+  height: 1px;
+  background: #17617a;
+  margin: 18px 0;
+}
+
+.annual-price {
+  color: var(--turquoise);
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.billing-label {
+  color: var(--light);
+  font-size: 14px;
+}
 
 .note {
-  max-width:850px;
-  margin:25px auto 0;
-  text-align:center;
-  color:var(--light);
+  max-width: 850px;
+  margin: 25px auto 0;
+  text-align: center;
+  color: var(--light);
 }
 
-.about { text-align:center; }
+/* ABOUT */
+
+.about {
+  text-align: center;
+}
+
+/* FOOTER */
 
 footer {
-  text-align:center;
-  padding:35px 20px;
-  border-top:2px solid var(--turquoise);
-  color:var(--light);
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 2px solid var(--turquoise);
+  color: var(--light);
 }
 
-@media(max-width:600px) {
-  section { padding:45px 16px; }
-  .hero { padding:60px 18px; }
-  .intro img { max-height:55vh; }
-  nav { gap:12px; }
-  nav a { font-size:13px; }
-  .division-picture { height:155px; }
+footer p {
+  margin-top: 6px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  section.content-section {
+    padding: 45px 16px;
+  }
+
+  .hero {
+    padding: 60px 18px;
+  }
+
+  .intro img {
+    max-height: 55vh;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  .division-picture {
+    height: 155px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- PAGE ONE: OFFICIAL INTRODUCTION -->
+<!-- OFFICIAL INTRODUCTION PAGE -->
 
 <section class="intro" id="intro">
 
   <img
     src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/file_00000000755881f6af7cb17300400131.png"
-    alt="Official Do-U Holdings introduction artwork">
+    alt="Do-U Holdings official introduction artwork">
 
-  <div class="brand">
-    Do-U Holdings Ecosystem Inc.
-  </div>
+  <div class="brand">Do-U Holdings, Inc.</div>
 
   <div class="positioning">
     A Opportunity Connection Global Ecosystem.
@@ -272,16 +385,29 @@ footer {
 
 </section>
 
-<!-- PAGE TWO: MAIN HOMEPAGE -->
+<!-- MAIN WEBSITE -->
 
 <div class="website" id="website">
 
 <header>
-  <div class="brand">Do-U Holdings Ecosystem Inc.</div>
-  <div class="positioning">A Opportunity Connection Global Ecosystem.</div>
-  <div class="domain">Do-U<span>.com</span></div>
-  <div class="slogan">One World. One Connection. Endless Possibilities.</div>
+
+  <div class="brand">Do-U Holdings, Inc.</div>
+
+  <div class="positioning">
+    A Opportunity Connection Global Ecosystem.
+  </div>
+
+  <div class="domain">
+    Do-U<span>.com</span>
+  </div>
+
+  <div class="slogan">
+    One World. One Connection. Endless Possibilities.
+  </div>
+
 </header>
+
+<!-- NAVIGATION -->
 
 <nav>
   <a href="#home">Home</a>
@@ -293,8 +419,12 @@ footer {
 
 <main>
 
+<!-- HOMEPAGE -->
+
 <section class="hero" id="home">
+
   <h1>Connections Create Opportunities.</h1>
+
   <p>
     Do-U.com is a global connection and opportunity
     ecosystem designed to bring people, families,
@@ -302,174 +432,376 @@ footer {
     vendors and organizations together through one
     connected platform.
   </p>
-</section>
-
-<!-- TEN DIVISIONS USING UPLOADED GLOBAL ARTWORK -->
-
-<section id="divisions">
-
-<h2>Explore the Do-U Global Ecosystem</h2>
-
-<p class="lead">
-One connected ecosystem. Multiple opportunities.
-Connecting people and businesses across the world.
-</p>
-
-<div class="grid">
-
-<article class="card">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing Do-U Membership">
-<h3>Do-U Membership</h3>
-<p>Membership access for individuals, families, businesses, merchants and vendors.</p>
-</article>
-
-<article class="card" id="business">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing the Global Business Network">
-<h3>Global Business Network</h3>
-<p>Connect buyers, suppliers and businesses. Discover opportunities, communicate, request quotes and coordinate business transactions.</p>
-</article>
-
-<article class="card">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing Do-U Connect">
-<h3>Do-U Connect</h3>
-<p>Planned messaging, one-to-one and group voice calls, video calls, business meetings and family gatherings.</p>
-</article>
-
-<article class="card">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing Commercial Compliance and Repairs">
-<h3>Commercial Compliance & Repairs</h3>
-<p>Connect commercial drivers, fleets and independent repair facilities. Where Commercial Compliance Meets the Road.</p>
-</article>
-
-<article class="card">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing the Global Marketplace">
-<h3>Global Marketplace</h3>
-<p>Discover independent merchants, vendors, products and services. Customers connect directly with participating businesses.</p>
-</article>
-
-<article class="card">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing Travel and Vacation">
-<h3>Travel & Vacation</h3>
-<p>Discover destinations, vacations, cruises, attractions and travel opportunities.</p>
-</article>
-
-<article class="card">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing Family Connections">
-<h3>Family Connections</h3>
-<p>Family-oriented connections and planned tools for family access and safety.</p>
-</article>
-
-<article class="card">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing Entertainment and Recreation">
-<h3>Entertainment & Recreation</h3>
-<p>Discover entertainment, restaurants, amusement attractions, golf, miniature golf and recreational experiences.</p>
-</article>
-
-<article class="card">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing Transportation Services">
-<h3>Transportation Services</h3>
-<p>Planned navigation, location-based services and transportation support for personal and commercial vehicles.</p>
-</article>
-
-<article class="card">
-<img class="division-picture"
-src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/global-earth-network-connections-from-space-night-view-of-north-america.jpg"
-alt="Global network connections representing Community Connections">
-<h3>Community Connections</h3>
-<p>Bring people, organizations and communities together through shared interests and worldwide opportunities.</p>
-</article>
-
-</div>
-</section>
-
-<!-- MEMBERSHIP -->
-
-<section class="membership" id="membership">
-
-<h2>Membership Options</h2>
-
-<p class="lead">
-Monthly and annual membership options for
-individuals, families, businesses, merchants
-and vendors.
-</p>
-
-<div class="grid">
-
-<article class="plan">
-<h3>Individual & Family</h3>
-<p>Membership options designed for personal and family participation.</p>
-</article>
-
-<article class="plan">
-<h3>Business</h3>
-<p>Membership options for companies and independent businesses.</p>
-</article>
-
-<article class="plan">
-<h3>Merchant & Vendor</h3>
-<p>Membership options for merchants, suppliers and B2B participants.</p>
-</article>
-
-</div>
-
-<p class="note">
-Approved monthly and annual membership fees
-will be displayed here. Membership pricing
-does not appear on the introduction page.
-</p>
 
 </section>
 
-<section class="about" id="about">
+<!-- GLOBAL DIVISIONS -->
 
-<h2>Do-U Holdings Ecosystem Inc.</h2>
+<section class="content-section" id="divisions">
 
-<p class="lead">
-Overseeing the Entire Do-U.com Global Ecosystem.
-Connecting members with independent businesses,
-families, communities and opportunities worldwide.
-</p>
+  <h2>Explore the Do-U Global Ecosystem</h2>
 
-<p><strong>Founder: Johnny Wilson</strong></p>
-<p>Founder & Chief Operator</p>
+  <p class="lead">
+    One connected ecosystem. Multiple opportunities.
+    Connecting people and businesses across the world.
+  </p>
+
+  <div class="grid">
+
+    <!-- DIVISION 1 -->
+
+    <article class="card">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071030_ChatGPT.png"
+        alt="Do-U Membership artwork">
+
+      <h3>Do-U Membership</h3>
+
+      <p>
+        Membership access for individuals, families,
+        businesses, merchants and vendors.
+      </p>
+
+    </article>
+
+    <!-- DIVISION 2 -->
+
+    <article class="card" id="business">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071034_ChatGPT.png"
+        alt="Global Business Network artwork">
+
+      <h3>Global Business Network</h3>
+
+      <p>
+        Connect buyers, suppliers and businesses.
+        Discover opportunities, communicate, request
+        quotes and coordinate business transactions.
+      </p>
+
+    </article>
+
+    <!-- DIVISION 3 -->
+
+    <article class="card">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071038_ChatGPT.png"
+        alt="Do-U Connect artwork">
+
+      <h3>Do-U Connect</h3>
+
+      <p>
+        Planned messaging, one-to-one and group voice
+        calls, video calls, business meetings and
+        family gatherings.
+      </p>
+
+    </article>
+
+    <!-- DIVISION 4 -->
+
+    <article class="card">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071049_ChatGPT.png"
+        alt="Commercial Compliance and Repairs artwork">
+
+      <h3>Commercial Compliance & Repairs</h3>
+
+      <p>
+        Connect commercial drivers, fleets and
+        independent repair facilities.
+
+        Where Commercial Compliance Meets the Road.
+      </p>
+
+    </article>
+
+    <!-- DIVISION 5 -->
+
+    <article class="card">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071053_ChatGPT.png"
+        alt="Global Marketplace artwork">
+
+      <h3>Global Marketplace</h3>
+
+      <p>
+        Discover independent merchants, vendors,
+        products and services. Customers connect
+        directly with participating businesses.
+      </p>
+
+    </article>
+
+    <!-- DIVISION 6 -->
+
+    <article class="card">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071059_ChatGPT.png"
+        alt="Travel and Vacation artwork">
+
+      <h3>Travel & Vacation</h3>
+
+      <p>
+        Discover destinations, vacations, cruises,
+        attractions and travel opportunities.
+      </p>
+
+    </article>
+
+    <!-- DIVISION 7 -->
+
+    <article class="card">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071102_ChatGPT.png"
+        alt="Family Connections artwork">
+
+      <h3>Family Connections</h3>
+
+      <p>
+        Family-oriented connections and planned tools
+        for family access and safety.
+      </p>
+
+    </article>
+
+    <!-- DIVISION 8 -->
+
+    <article class="card">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071105_ChatGPT.png"
+        alt="Entertainment and Recreation artwork">
+
+      <h3>Entertainment & Recreation</h3>
+
+      <p>
+        Discover entertainment, restaurants,
+        amusement attractions, golf, miniature golf
+        and recreational experiences.
+      </p>
+
+    </article>
+
+    <!-- DIVISION 9 -->
+
+    <article class="card">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071109_ChatGPT.png"
+        alt="Transportation Services artwork">
+
+      <h3>Transportation Services</h3>
+
+      <p>
+        Planned navigation, location-based services
+        and transportation support for personal
+        and commercial vehicles.
+      </p>
+
+    </article>
+
+    <!-- DIVISION 10 -->
+
+    <article class="card">
+
+      <img
+        class="division-picture"
+        src="https://raw.githubusercontent.com/globalecosystem2027/Holdings-Ecosystem-/main/Screenshot_20261129-071121_ChatGPT.png"
+        alt="Community Connections artwork">
+
+      <h3>Community Connections</h3>
+
+      <p>
+        Bring people, organizations and communities
+        together through shared interests and
+        worldwide opportunities.
+      </p>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- MEMBERSHIP PRICING -->
+
+<section class="content-section membership" id="membership">
+
+  <h2>Do-U Membership Plans</h2>
+
+  <p class="lead">
+    Choose the membership tier that fits your
+    participation in the Do-U Global Ecosystem.
+    Monthly and annual payment options are available.
+  </p>
+
+  <div class="grid">
+
+    <!-- BASIC -->
+
+    <article class="plan">
+
+      <h3>Tier 1 — Basic</h3>
+
+      <p>Basic membership plan</p>
+
+      <div class="price">
+        $9.99 <span>/ month</span>
+      </div>
+
+      <div class="plan-divider"></div>
+
+      <div class="billing-label">
+        Annual payment
+      </div>
+
+      <div class="annual-price">
+        $100 / year
+      </div>
+
+      <p class="billing-label">
+        Save $19.88 compared with 12 monthly payments.
+      </p>
+
+    </article>
+
+    <!-- PREMIUM -->
+
+    <article class="plan">
+
+      <h3>Tier 2 — Premium</h3>
+
+      <p>Premium membership plan</p>
+
+      <div class="price">
+        $20 <span>/ month</span>
+      </div>
+
+      <div class="plan-divider"></div>
+
+      <div class="billing-label">
+        Annual payment
+      </div>
+
+      <div class="annual-price">
+        $200 / year
+      </div>
+
+      <p class="billing-label">
+        Save $40 compared with 12 monthly payments.
+      </p>
+
+    </article>
+
+    <!-- BUSINESS PRO -->
+
+    <article class="plan">
+
+      <h3>Tier 3 — Business Pro</h3>
+
+      <p>Business Pro membership plan</p>
+
+      <div class="price">
+        $50 <span>/ month</span>
+      </div>
+
+      <div class="plan-divider"></div>
+
+      <div class="billing-label">
+        Annual payment
+      </div>
+
+      <div class="annual-price">
+        $550 / year
+      </div>
+
+      <p class="billing-label">
+        Save $50 compared with 12 monthly payments.
+      </p>
+
+    </article>
+
+  </div>
+
+  <p class="note">
+    Membership tiers are available for individuals,
+    families, businesses, merchants and vendors.
+    Applicable tier features and access will be
+    presented during membership enrollment.
+  </p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="content-section about" id="about">
+
+  <h2>Do-U Holdings, Inc.</h2>
+
+  <p class="lead">
+    Overseeing the Entire Do-U.com Global Ecosystem.
+
+    Connecting members with independent businesses,
+    families, communities and opportunities worldwide.
+  </p>
+
+  <p><strong>Founder: Johnny Wilson</strong></p>
+
+  <p>Founder & Chief Operator</p>
 
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-<strong>Do-U Holdings Ecosystem Inc.</strong>
-<p>A Opportunity Connection Global Ecosystem.</p>
-<p>Do-U.com — One World. One Connection. Endless Possibilities.</p>
-<p>© 2026 Do-U.com</p>
+
+  <strong>Do-U Holdings, Inc.</strong>
+
+  <p>
+    A Opportunity Connection Global Ecosystem.
+  </p>
+
+  <p>
+    Do-U.com — One World. One Connection.
+    Endless Possibilities.
+  </p>
+
+  <p>© 2026 Do-U.com</p>
+
 </footer>
 
 </div>
 
+<!-- INTRODUCTION BUTTON -->
+
 <script>
 function enterWebsite() {
+
   document.getElementById("intro").style.display = "none";
+
   document.getElementById("website").classList.add("show");
+
   window.scrollTo(0, 0);
+
 }
 </script>
 
