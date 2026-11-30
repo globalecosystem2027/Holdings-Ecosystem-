@@ -5,14 +5,9 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 const plans = [
-  { id: "basic", name: "Basic", monthly: "$9.99", annual: "$100" },
-  { id: "premium", name: "Premium", monthly: "$20.00", annual: "$200" },
-  {
-    id: "business_pro",
-    name: "Business Pro",
-    monthly: "$50.00",
-    annual: "$550",
-  },
+  { id: "basic", name: "Basic", monthly: 9.99, annual: 100 },
+  { id: "premium", name: "Premium", monthly: 20, annual: 200 },
+  { id: "business_pro", name: "Business Pro", monthly: 50, annual: 550 },
 ];
 
 export default function SignupPage() {
@@ -28,6 +23,15 @@ export default function SignupPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  const selectedPlan = plans.find((item) => item.id === plan)!;
+  const selectedPrice =
+    billing === "monthly"
+      ? selectedPlan.monthly
+      : selectedPlan.annual;
+
+  const fieldClass =
+    "mt-2 w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white";
 
   async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -45,7 +49,7 @@ export default function SignupPage() {
     }
 
     if (!ageConfirmed) {
-      setError("Please confirm that you are at least 13 years old.");
+      setError("Please confirm that you are at least 18 years old to register for a paid membership.");
       return;
     }
 
@@ -64,8 +68,9 @@ export default function SignupPage() {
               last_name: lastName.trim(),
               display_name: `${firstName.trim()} ${lastName.trim()}`,
               account_type: accountType,
-              membership_plan: plan,
-              billing_cycle: billing,
+              membership_tier: plan,
+              billing_cycle:
+                billing === "annual" ? "yearly" : "monthly",
             },
           },
         });
@@ -74,7 +79,7 @@ export default function SignupPage() {
 
       setMessage(
         data.session
-          ? "Your account has been created. You can now sign in."
+          ? "Your account has been created. Payment setup is the next step."
           : "Registration received. Please check your email for verification."
       );
 
@@ -87,15 +92,12 @@ export default function SignupPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Registration could not be completed."
+          : "Registration could not be completed. Please try again."
       );
     } finally {
       setLoading(false);
     }
   }
-
-  const fieldClass =
-    "mt-2 w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white";
 
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-10 text-white">
@@ -165,7 +167,6 @@ export default function SignupPage() {
             <h2 className="mb-4 text-lg font-semibold text-cyan-300">
               Account Type
             </h2>
-
             <select
               value={accountType}
               onChange={(e) => setAccountType(e.target.value)}
@@ -205,9 +206,9 @@ export default function SignupPage() {
                   </span>
 
                   <span className="text-right text-sm text-slate-300">
-                    {item.monthly} / month
+                    ${item.monthly.toFixed(2)} / month
                     <br />
-                    {item.annual} / year
+                    ${item.annual.toFixed(2)} / year
                   </span>
                 </label>
               ))}
@@ -245,14 +246,17 @@ export default function SignupPage() {
               </button>
             </div>
 
-            <p className="mt-3 text-sm text-slate-300">
-              Selected price:{" "}
-              <strong className="text-cyan-300">
-                {billing === "monthly"
-                  ? plans.find((p) => p.id === plan)?.monthly
-                  : plans.find((p) => p.id === plan)?.annual}
-              </strong>
-            </p>
+            <div className="mt-4 rounded-lg bg-slate-800 p-4">
+              <p className="text-sm text-slate-300">
+                Your selected membership price
+              </p>
+              <p className="mt-1 text-2xl font-bold text-cyan-300">
+                ${selectedPrice.toFixed(2)}
+              </p>
+              <p className="text-sm text-slate-400">
+                {selectedPlan.name} · {billing === "annual" ? "Annual billing" : "Monthly billing"}
+              </p>
+            </div>
           </section>
 
           <section>
@@ -294,7 +298,10 @@ export default function SignupPage() {
               onChange={(e) => setAgeConfirmed(e.target.checked)}
               className="mt-1 accent-cyan-400"
             />
-            <span>I confirm that I am at least 13 years old.</span>
+            <span>
+              I confirm that I am at least 18 years old and authorized
+              to register for this paid membership.
+            </span>
           </label>
 
           {error && (
