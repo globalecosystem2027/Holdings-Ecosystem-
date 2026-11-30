@@ -4,12 +4,24 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
+const plans = [
+  { id: "basic", name: "Basic", monthly: "$9.99", annual: "$100" },
+  { id: "premium", name: "Premium", monthly: "$20.00", annual: "$200" },
+  {
+    id: "business_pro",
+    name: "Business Pro",
+    monthly: "$50.00",
+    annual: "$550",
+  },
+];
+
 export default function SignupPage() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [accountType, setAccountType] = useState("individual");
   const [plan, setPlan] = useState("basic");
+  const [billing, setBilling] = useState("monthly");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [ageConfirmed, setAgeConfirmed] = useState(false);
@@ -19,16 +31,16 @@ export default function SignupPage() {
 
   async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setMessage("");
     setError("");
+    setMessage("");
 
     if (password.length < 8) {
-      setError("Your password must be at least 8 characters.");
+      setError("Password must be at least 8 characters.");
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Your passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
@@ -44,7 +56,7 @@ export default function SignupPage() {
 
       const { data, error: signupError } =
         await supabase.auth.signUp({
-          email,
+          email: email.trim(),
           password,
           options: {
             data: {
@@ -52,22 +64,19 @@ export default function SignupPage() {
               last_name: lastName.trim(),
               display_name: `${firstName.trim()} ${lastName.trim()}`,
               account_type: accountType,
-              selected_plan: plan,
+              membership_plan: plan,
+              billing_cycle: billing,
             },
           },
         });
 
       if (signupError) throw signupError;
 
-      if (data.session) {
-        setMessage(
-          "Your Do-U.com account has been created successfully. You can now sign in."
-        );
-      } else {
-        setMessage(
-          "Registration received! Please check your email for the verification link to complete your account registration."
-        );
-      }
+      setMessage(
+        data.session
+          ? "Your account has been created. You can now sign in."
+          : "Registration received. Please check your email for verification."
+      );
 
       setFirstName("");
       setLastName("");
@@ -78,40 +87,31 @@ export default function SignupPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Registration could not be completed. Please try again."
+          : "Registration could not be completed."
       );
     } finally {
       setLoading(false);
     }
   }
 
-  const plans = [
-    { id: "basic", name: "Basic", monthly: "$9.99", annual: "$100" },
-    { id: "premium", name: "Premium", monthly: "$20", annual: "$200" },
-    {
-      id: "business_pro",
-      name: "Business Pro",
-      monthly: "$50",
-      annual: "$550",
-    },
-  ];
+  const fieldClass =
+    "mt-2 w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white";
 
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-10 text-white">
       <div className="mx-auto max-w-2xl">
         <header className="mb-8 text-center">
-          <div className="mb-3 text-4xl font-bold tracking-tight">
-            <span className="text-white">Do-U</span>
-            <span className="text-cyan-400">.com</span>
+          <div className="text-4xl font-bold">
+            Do-U<span className="text-cyan-400">.com</span>
           </div>
-          <p className="text-sm text-cyan-300">
+          <p className="mt-3 text-sm text-cyan-300">
             One World. One Connection. Endless Possibilities.
           </p>
           <h1 className="mt-7 text-3xl font-bold">
             Create Your Account
           </h1>
           <p className="mt-2 text-slate-300">
-            Join the Do-U Global Connection and Opportunity Ecosystem.
+            Join the Do-U.com Global Ecosystem.
           </p>
         </header>
 
@@ -125,27 +125,25 @@ export default function SignupPage() {
             </h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-sm">
+              <label className="text-sm">
                 First Name
                 <input
                   required
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   autoComplete="given-name"
-                  className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white outline-none focus:border-cyan-400"
-                  placeholder="First name"
+                  className={fieldClass}
                 />
               </label>
 
-              <label className="block text-sm">
+              <label className="text-sm">
                 Last Name
                 <input
                   required
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   autoComplete="family-name"
-                  className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white outline-none focus:border-cyan-400"
-                  placeholder="Last name"
+                  className={fieldClass}
                 />
               </label>
             </div>
@@ -158,8 +156,7 @@ export default function SignupPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
-                className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white outline-none focus:border-cyan-400"
-                placeholder="you@example.com"
+                className={fieldClass}
               />
             </label>
           </section>
@@ -172,7 +169,7 @@ export default function SignupPage() {
             <select
               value={accountType}
               onChange={(e) => setAccountType(e.target.value)}
-              className="w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white"
+              className={fieldClass}
             >
               <option value="individual">Individual Member</option>
               <option value="business">Business Member</option>
@@ -182,7 +179,7 @@ export default function SignupPage() {
 
           <section>
             <h2 className="mb-4 text-lg font-semibold text-cyan-300">
-              Select a Membership Plan
+              Choose Your Membership
             </h2>
 
             <div className="space-y-3">
@@ -215,10 +212,46 @@ export default function SignupPage() {
                 </label>
               ))}
             </div>
+          </section>
 
-            <p className="mt-3 text-xs text-slate-400">
-              Selecting a plan here does not charge you. Payment and membership
-              activation will be completed through a secure payment process.
+          <section>
+            <h2 className="mb-4 text-lg font-semibold text-cyan-300">
+              Billing Frequency
+            </h2>
+
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setBilling("monthly")}
+                className={`rounded-lg border p-3 font-semibold ${
+                  billing === "monthly"
+                    ? "border-cyan-400 bg-cyan-950 text-cyan-300"
+                    : "border-slate-600 bg-slate-800"
+                }`}
+              >
+                Monthly
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setBilling("annual")}
+                className={`rounded-lg border p-3 font-semibold ${
+                  billing === "annual"
+                    ? "border-cyan-400 bg-cyan-950 text-cyan-300"
+                    : "border-slate-600 bg-slate-800"
+                }`}
+              >
+                Annual
+              </button>
+            </div>
+
+            <p className="mt-3 text-sm text-slate-300">
+              Selected price:{" "}
+              <strong className="text-cyan-300">
+                {billing === "monthly"
+                  ? plans.find((p) => p.id === plan)?.monthly
+                  : plans.find((p) => p.id === plan)?.annual}
+              </strong>
             </p>
           </section>
 
@@ -236,8 +269,7 @@ export default function SignupPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="new-password"
-                className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white"
-                placeholder="At least 8 characters"
+                className={fieldClass}
               />
             </label>
 
@@ -249,8 +281,7 @@ export default function SignupPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 autoComplete="new-password"
-                className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white"
-                placeholder="Enter your password again"
+                className={fieldClass}
               />
             </label>
           </section>
@@ -263,25 +294,17 @@ export default function SignupPage() {
               onChange={(e) => setAgeConfirmed(e.target.checked)}
               className="mt-1 accent-cyan-400"
             />
-            <span>
-              I confirm that I am at least 13 years old.
-            </span>
+            <span>I confirm that I am at least 13 years old.</span>
           </label>
 
           {error && (
-            <p
-              role="alert"
-              className="rounded-lg border border-red-500/50 bg-red-950/40 p-3 text-sm text-red-300"
-            >
+            <p role="alert" className="rounded-lg bg-red-950 p-3 text-sm text-red-300">
               {error}
             </p>
           )}
 
           {message && (
-            <p
-              role="status"
-              className="rounded-lg border border-green-500/50 bg-green-950/40 p-3 text-sm text-green-300"
-            >
+            <p role="status" className="rounded-lg bg-green-950 p-3 text-sm text-green-300">
               {message}
             </p>
           )}
@@ -289,7 +312,7 @@ export default function SignupPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-cyan-500 p-4 font-bold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-cyan-500 p-4 font-bold text-slate-950 hover:bg-cyan-400 disabled:opacity-60"
           >
             {loading ? "Creating Account..." : "Create Do-U Account"}
           </button>
