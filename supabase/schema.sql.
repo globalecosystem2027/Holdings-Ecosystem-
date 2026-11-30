@@ -1,16 +1,9 @@
 
--- =====================================================
--- DO-U HOLDINGS, INC.
--- DO-U GLOBAL ECOSYSTEM
--- SECURE MEMBER DATABASE SETUP
--- =====================================================
-
 begin;
 
--- 1. Create member profiles
 create table if not exists public.profiles (
     id uuid primary key references auth.users(id) on delete cascade,
-    display_name text not null default '',
+    display_name text,
     account_type text not null default 'individual',
     membership_tier text not null default 'basic',
     billing_cycle text not null default 'monthly',
@@ -21,9 +14,8 @@ create table if not exists public.profiles (
     updated_at timestamptz not null default now()
 );
 
--- 2. Ensure all required columns exist
 alter table public.profiles
-    add column if not exists display_name text not null default '',
+    add column if not exists display_name text,
     add column if not exists account_type text not null default 'individual',
     add column if not exists membership_tier text not null default 'basic',
     add column if not exists billing_cycle text not null default 'monthly',
@@ -33,117 +25,70 @@ alter table public.profiles
     add column if not exists created_at timestamptz not null default now(),
     add column if not exists updated_at timestamptz not null default now();
 
--- 3. Normalize existing profile values before adding constraints
+-- Normalize existing records before applying constraints.
 update public.profiles
 set
-    display_name = left(coalesce(display_name, ''), 80),
-
     account_type = case
-        when account_type in (
-            'individual', 'family', 'business',
-            'merchant', 'vendor', 'organization'
-        ) then account_type
-        else 'individual'
+        when account_type in ('individual', 'business', 'merchant', 'vendor')
+        then account_type else 'individual'
     end,
-
     membership_tier = case
-        when membership_tier in (
-            'basic', 'premium', 'business_pro'
-        ) then membership_tier
-        else 'basic'
+        when membership_tier in ('basic', 'premium', 'business_pro')
+        then membership_tier else 'basic'
     end,
-
     billing_cycle = case
         when billing_cycle in ('monthly', 'yearly')
-        then billing_cycle
-        else 'monthly'
+        then billing_cycle else 'monthly'
     end,
-
+    currency = 'USD',
     membership_status = case
-        when membership_status in (
-            'pending', 'active', 'cancelled'
-        ) then membership_status
-        else 'pending'
-    end,
+        when membership_status in ('pending', 'active', 'suspended', 'cancelled')
+        then membership_status else 'pending'
+    end;
 
-    currency = 'USD';
-
--- 4. Calculate membership prices on the database side
+-- Calculate prices on the database, not from browser-submitted prices.
 update public.profiles
 set membership_price = case
-    when membership_tier = 'basic'
-         and billing_cycle = 'monthly' then 9.99
-    when membership_tier = 'basic'
-         and billing_cycle = 'yearly' then 100.00
-    when membership_tier = 'premium'
-         and billing_cycle = 'monthly' then 20.00
-    when membership_tier = 'premium'
-         and billing_cycle = 'yearly' then 200.00
-    when membership_tier = 'business_pro'
-         and billing_cycle = 'monthly' then 50.00
-    when membership_tier = 'business_pro'
-         and billing_cycle = 'yearly' then 550.00
+    when membership_tier = 'basic' and billing_cycle = 'monthly' then 9.99
+    when membership_tier = 'basic' and billing_cycle = 'yearly' then 100.00
+    when membership_tier = 'premium' and billing_cycle = 'monthly' then 20.00
+    when membership_tier = 'premium' and billing_cycle = 'yearly' then 200.00
+    when membership_tier = 'business_pro' and billing_cycle = 'monthly' then 50.00
+    when membership_tier = 'business_pro' and billing_cycle = 'yearly' then 550.00
     else 9.99
 end;
 
--- 5. Rebuild validation constraints
 alter table public.profiles
     drop constraint if exists profiles_account_type_check,
     drop constraint if exists profiles_membership_tier_check,
     drop constraint if exists profiles_billing_cycle_check,
     drop constraint if exists profiles_membership_price_check,
     drop constraint if exists profiles_currency_check,
-    drop constraint if exists profiles_membership_status_check,
-    drop constraint if exists profiles_display_name_check;
+    drop constraint if exists profiles_membership_status_check;
 
 alter table public.profiles
     add constraint profiles_account_type_check
-    check (account_type in (
-        'individual', 'family', 'business',
-        'merchant', 'vendor', 'organization'
-    )),
-
+        check (account_type in ('individual', 'business', 'merchant', 'vendor')),
     add constraint profiles_membership_tier_check
-    check (membership_tier in (
-        'basic', 'premium', 'business_pro'
-    )),
-
+        check (membership_tier in ('basic', 'premium', 'business_pro')),
     add constraint profiles_billing_cycle_check
-    check (billing_cycle in ('monthly', 'yearly')),
-
+        check (billing_cycle in ('monthly', 'yearly')),
     add constraint profiles_membership_price_check
-    check (membership_price > 0),
-
+        check (membership_price > 0),
     add constraint profiles_currency_check
-    check (currency = 'USD'),
-
+        check (currency = 'USD'),
     add constraint profiles_membership_status_check
-    check (membership_status in (
-        'pending', 'active', 'cancelled'
-    )),
+        check (membership_status in ('pending', 'active', 'suspended', 'cancelled'));
 
-    add constraint profiles_display_name_check
-    check (char_length(display_name) <= 80);
-
--- 6. Enable row-level security
+-- Enable row-level security.
 alter table public.profiles enable row level security;
 
--- Remove old policies that could permit member changes
-drop policy if exists "Read own profile"
-on public.profiles;
-
-drop policy if exists "Create own profile"
-on public.profiles;
-
-drop policy if exists "Update own profile"
-on public.profiles;
-
--- Remove direct write permissions from public member roles
-revoke all privileges on public.profiles
-from public, anon, authenticated;
-
--- Members may read their own profile only
+-- Members can read their own profile, but cannot change their
+-- membership status or payment information from the browser.
+revoke all on public.profiles from public, anon, authenticated;
 grant select on public.profiles to authenticated;
+
+drop policy if exists "Members can read own profile" on public.profiles;
 
 create policy "Members can read own profile"
 on public.profiles
@@ -151,10 +96,7 @@ for select
 to authenticated
 using (auth.uid() = id);
 
--- No member insert, update, or delete policy is created.
--- Profile creation is handled by the trusted signup trigger.
-
--- 7. Secure automatic profile creation after signup
+-- Create each profile automatically when a user registers.
 create or replace function public.handle_new_auth_user()
 returns trigger
 language plpgsql
@@ -164,55 +106,49 @@ as $$
 declare
     selected_tier text;
     selected_cycle text;
+    selected_account_type text;
     selected_price numeric(10,2);
-    selected_account text;
     selected_name text;
 begin
+    selected_tier := coalesce(
+        new.raw_user_meta_data ->> 'membership_tier',
+        'basic'
+    );
+
+    if selected_tier not in ('basic', 'premium', 'business_pro') then
+        selected_tier := 'basic';
+    end if;
+
+    selected_cycle := coalesce(
+        new.raw_user_meta_data ->> 'billing_cycle',
+        'monthly'
+    );
+
+    if selected_cycle not in ('monthly', 'yearly') then
+        selected_cycle := 'monthly';
+    end if;
+
+    selected_account_type := coalesce(
+        new.raw_user_meta_data ->> 'account_type',
+        'individual'
+    );
+
+    if selected_account_type not in ('individual', 'business', 'merchant', 'vendor') then
+        selected_account_type := 'individual';
+    end if;
 
     selected_name := left(
         coalesce(new.raw_user_meta_data ->> 'display_name', ''),
-        80
+        100
     );
 
-    selected_account := case
-        when new.raw_user_meta_data ->> 'account_type' in (
-            'individual', 'family', 'business',
-            'merchant', 'vendor', 'organization'
-        )
-        then new.raw_user_meta_data ->> 'account_type'
-        else 'individual'
-    end;
-
-    selected_tier := case
-        when new.raw_user_meta_data ->> 'membership_tier' in (
-            'basic', 'premium', 'business_pro'
-        )
-        then new.raw_user_meta_data ->> 'membership_tier'
-        else 'basic'
-    end;
-
-    selected_cycle := case
-        when new.raw_user_meta_data ->> 'billing_cycle'
-            in ('monthly', 'yearly')
-        then new.raw_user_meta_data ->> 'billing_cycle'
-        else 'monthly'
-    end;
-
-    -- The database calculates the price.
-    -- It does not trust a price supplied by the signup form.
     selected_price := case
-        when selected_tier = 'basic'
-             and selected_cycle = 'monthly' then 9.99
-        when selected_tier = 'basic'
-             and selected_cycle = 'yearly' then 100.00
-        when selected_tier = 'premium'
-             and selected_cycle = 'monthly' then 20.00
-        when selected_tier = 'premium'
-             and selected_cycle = 'yearly' then 200.00
-        when selected_tier = 'business_pro'
-             and selected_cycle = 'monthly' then 50.00
-        when selected_tier = 'business_pro'
-             and selected_cycle = 'yearly' then 550.00
+        when selected_tier = 'basic' and selected_cycle = 'monthly' then 9.99
+        when selected_tier = 'basic' and selected_cycle = 'yearly' then 100.00
+        when selected_tier = 'premium' and selected_cycle = 'monthly' then 20.00
+        when selected_tier = 'premium' and selected_cycle = 'yearly' then 200.00
+        when selected_tier = 'business_pro' and selected_cycle = 'monthly' then 50.00
+        when selected_tier = 'business_pro' and selected_cycle = 'yearly' then 550.00
         else 9.99
     end;
 
@@ -229,7 +165,7 @@ begin
     values (
         new.id,
         selected_name,
-        selected_account,
+        selected_account_type,
         selected_tier,
         selected_cycle,
         selected_price,
@@ -242,17 +178,15 @@ begin
 end;
 $$;
 
--- 8. Install signup trigger
-drop trigger if exists on_auth_user_created
-on auth.users;
+drop trigger if exists on_auth_user_created on auth.users;
 
 create trigger on_auth_user_created
 after insert on auth.users
 for each row
 execute function public.handle_new_auth_user();
 
--- 9. Maintain updated timestamps for trusted server updates
-create or replace function public.set_profile_updated_at()
+-- Automatically update the profile timestamp.
+create or replace function public.update_profile_timestamp()
 returns trigger
 language plpgsql
 set search_path = ''
@@ -263,19 +197,11 @@ begin
 end;
 $$;
 
-drop trigger if exists set_profiles_updated_at
-on public.profiles;
+drop trigger if exists set_profile_updated_at on public.profiles;
 
-create trigger set_profiles_updated_at
+create trigger set_profile_updated_at
 before update on public.profiles
 for each row
-execute function public.set_profile_updated_at();
+execute function public.update_profile_timestamp();
 
 commit;
-
--- =====================================================
--- SECURE MEMBER DATABASE SETUP COMPLETE
--- Members: read their own profile only.
--- New registrations: membership status is pending.
--- Paid activation: requires trusted payment verification.
--- =====================================================
