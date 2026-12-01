@@ -2,97 +2,93 @@
 "use client";
 
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@supabase/supabase-js";
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+);
 
 const plans = [
-  { id: "basic", name: "Basic", monthly: 9.99, annual: 100 },
-  { id: "premium", name: "Premium", monthly: 20, annual: 200 },
-  { id: "business_pro", name: "Business Pro", monthly: 50, annual: 550 },
+  {
+    name: "Basic",
+    monthly: 9.99,
+    yearly: 100,
+    description: "Basic Do-U Global Ecosystem membership.",
+  },
+  {
+    name: "Premium",
+    monthly: 20,
+    yearly: 200,
+    description: "Premium Do-U Global Ecosystem membership.",
+  },
+  {
+    name: "Business Pro",
+    monthly: 50,
+    yearly: 550,
+    description: "Business-focused Do-U membership.",
+  },
+];
+
+const accountTypes = [
+  "Individual",
+  "Family",
+  "Business",
+  "Merchant",
+  "Vendor",
 ];
 
 export default function SignupPage() {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [accountType, setAccountType] = useState("individual");
-  const [plan, setPlan] = useState("basic");
-  const [billing, setBilling] = useState("monthly");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [ageConfirmed, setAgeConfirmed] = useState(false);
+  const [accountType, setAccountType] = useState("Individual");
+  const [plan, setPlan] = useState("Basic");
+  const [billing, setBilling] = useState("monthly");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
 
-  const selectedPlan = plans.find((item) => item.id === plan)!;
-  const selectedPrice =
+  const selectedPlan = plans.find((p) => p.name === plan)!;
+  const price =
     billing === "monthly"
       ? selectedPlan.monthly
-      : selectedPlan.annual;
-
-  const fieldClass =
-    "mt-2 w-full rounded-lg border border-slate-600 bg-slate-800 p-3 text-white";
+      : selectedPlan.yearly;
 
   async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setError("");
+    setLoading(true);
     setMessage("");
 
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters.");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
-
-    if (!ageConfirmed) {
-      setError("Please confirm that you are at least 18 years old to register for a paid membership.");
-      return;
-    }
-
-    setLoading(true);
-
     try {
-      const supabase = createClient();
-
-      const { data, error: signupError } =
-        await supabase.auth.signUp({
-          email: email.trim(),
-          password,
-          options: {
-            data: {
-              first_name: firstName.trim(),
-              last_name: lastName.trim(),
-              display_name: `${firstName.trim()} ${lastName.trim()}`,
-              account_type: accountType,
-              membership_tier: plan,
-              billing_cycle:
-                billing === "annual" ? "yearly" : "monthly",
-            },
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name,
+            account_type: accountType,
+            membership_plan: plan,
+            billing_interval: billing,
+            membership_price: price,
+            currency: "USD",
           },
-        });
+        },
+      });
 
-      if (signupError) throw signupError;
+      if (error) throw error;
 
+      if (data.user) {
+        setMessage(
+          data.session
+            ? "Your account has been created successfully."
+            : "Account created. Please check your email to confirm your registration."
+        );
+      }
+    } catch (error: unknown) {
       setMessage(
-        data.session
-          ? "Your account has been created. Payment setup is the next step."
-          : "Registration received. Please check your email for verification."
-      );
-
-      setFirstName("");
-      setLastName("");
-      setEmail("");
-      setPassword("");
-      setConfirmPassword("");
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Registration could not be completed. Please try again."
+        error instanceof Error
+          ? error.message
+          : "Registration could not be completed."
       );
     } finally {
       setLoading(false);
@@ -100,243 +96,159 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-10 text-white">
-      <div className="mx-auto max-w-2xl">
-        <header className="mb-8 text-center">
-          <div className="text-4xl font-bold">
-            Do-U<span className="text-cyan-400">.com</span>
-          </div>
-          <p className="mt-3 text-sm text-cyan-300">
-            One World. One Connection. Endless Possibilities.
-          </p>
-          <h1 className="mt-7 text-3xl font-bold">
-            Create Your Account
+    <main className="min-h-screen bg-slate-950 text-white px-5 py-12">
+      <div className="max-w-3xl mx-auto">
+
+        <header className="text-center mb-10">
+          <h1 className="text-4xl font-bold text-cyan-400">
+            Do-U.com
           </h1>
-          <p className="mt-2 text-slate-300">
-            Join the Do-U.com Global Ecosystem.
+
+          <h2 className="text-2xl font-semibold mt-4">
+            Become a Global Member
+          </h2>
+
+          <p className="text-slate-300 mt-3">
+            One World. One Connection. Endless Possibilities.
           </p>
         </header>
 
         <form
           onSubmit={handleSignup}
-          className="space-y-6 rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-xl sm:p-8"
+          className="bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-6"
         >
-          <section>
-            <h2 className="mb-4 text-lg font-semibold text-cyan-300">
-              Personal Information
-            </h2>
+          <div>
+            <label className="block mb-2">Full Name</label>
+            <input
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full p-3 rounded-lg bg-slate-800 border border-slate-600"
+              placeholder="Enter your full name"
+            />
+          </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="text-sm">
-                First Name
-                <input
-                  required
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                  autoComplete="given-name"
-                  className={fieldClass}
-                />
-              </label>
+          <div>
+            <label className="block mb-2">Email Address</label>
+            <input
+              required
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full p-3 rounded-lg bg-slate-800 border border-slate-600"
+              placeholder="Enter your email"
+            />
+          </div>
 
-              <label className="text-sm">
-                Last Name
-                <input
-                  required
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
-                  autoComplete="family-name"
-                  className={fieldClass}
-                />
-              </label>
-            </div>
+          <div>
+            <label className="block mb-2">Password</label>
+            <input
+              required
+              type="password"
+              minLength={8}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full p-3 rounded-lg bg-slate-800 border border-slate-600"
+              placeholder="Create a password"
+            />
+          </div>
 
-            <label className="mt-4 block text-sm">
-              Email Address
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-                className={fieldClass}
-              />
-            </label>
-          </section>
-
-          <section>
-            <h2 className="mb-4 text-lg font-semibold text-cyan-300">
-              Account Type
-            </h2>
+          <div>
+            <label className="block mb-2">Account Type</label>
             <select
               value={accountType}
               onChange={(e) => setAccountType(e.target.value)}
-              className={fieldClass}
+              className="w-full p-3 rounded-lg bg-slate-800 border border-slate-600"
             >
-              <option value="individual">Individual Member</option>
-              <option value="business">Business Member</option>
-              <option value="merchant">Merchant / Vendor</option>
+              {accountTypes.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
             </select>
-          </section>
+          </div>
 
           <section>
-            <h2 className="mb-4 text-lg font-semibold text-cyan-300">
+            <h3 className="text-xl font-bold text-cyan-400 mb-4">
               Choose Your Membership
-            </h2>
+            </h3>
 
-            <div className="space-y-3">
-              {plans.map((item) => (
-                <label
-                  key={item.id}
-                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg border p-4 ${
-                    plan === item.id
-                      ? "border-cyan-400 bg-cyan-950/40"
-                      : "border-slate-700 bg-slate-800"
+            <div className="grid gap-4">
+              {plans.map((p) => (
+                <button
+                  type="button"
+                  key={p.name}
+                  onClick={() => setPlan(p.name)}
+                  className={`text-left p-4 rounded-xl border ${
+                    plan === p.name
+                      ? "border-cyan-400 bg-slate-800"
+                      : "border-slate-700 bg-slate-900"
                   }`}
                 >
-                  <span className="flex items-center gap-3">
-                    <input
-                      type="radio"
-                      name="plan"
-                      value={item.id}
-                      checked={plan === item.id}
-                      onChange={() => setPlan(item.id)}
-                      className="accent-cyan-400"
-                    />
-                    <span className="font-semibold">{item.name}</span>
-                  </span>
-
-                  <span className="text-right text-sm text-slate-300">
-                    ${item.monthly.toFixed(2)} / month
-                    <br />
-                    ${item.annual.toFixed(2)} / year
-                  </span>
-                </label>
+                  <div className="flex justify-between gap-3">
+                    <strong>{p.name}</strong>
+                    <span className="text-cyan-400">
+                      {billing === "monthly"
+                        ? `$${p.monthly}/month`
+                        : `$${p.yearly}/year`}
+                    </span>
+                  </div>
+                  <p className="text-sm text-slate-400 mt-2">
+                    {p.description}
+                  </p>
+                </button>
               ))}
             </div>
           </section>
 
-          <section>
-            <h2 className="mb-4 text-lg font-semibold text-cyan-300">
-              Billing Frequency
-            </h2>
+          <div>
+            <label className="block mb-2">Billing Frequency</label>
+            <select
+              value={billing}
+              onChange={(e) => setBilling(e.target.value)}
+              className="w-full p-3 rounded-lg bg-slate-800 border border-slate-600"
+            >
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Annual</option>
+            </select>
+          </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setBilling("monthly")}
-                className={`rounded-lg border p-3 font-semibold ${
-                  billing === "monthly"
-                    ? "border-cyan-400 bg-cyan-950 text-cyan-300"
-                    : "border-slate-600 bg-slate-800"
-                }`}
-              >
-                Monthly
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setBilling("annual")}
-                className={`rounded-lg border p-3 font-semibold ${
-                  billing === "annual"
-                    ? "border-cyan-400 bg-cyan-950 text-cyan-300"
-                    : "border-slate-600 bg-slate-800"
-                }`}
-              >
-                Annual
-              </button>
-            </div>
-
-            <div className="mt-4 rounded-lg bg-slate-800 p-4">
-              <p className="text-sm text-slate-300">
-                Your selected membership price
-              </p>
-              <p className="mt-1 text-2xl font-bold text-cyan-300">
-                ${selectedPrice.toFixed(2)}
-              </p>
-              <p className="text-sm text-slate-400">
-                {selectedPlan.name} · {billing === "annual" ? "Annual billing" : "Monthly billing"}
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="mb-4 text-lg font-semibold text-cyan-300">
-              Create Your Password
-            </h2>
-
-            <label className="block text-sm">
-              Password
-              <input
-                required
-                type="password"
-                minLength={8}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="new-password"
-                className={fieldClass}
-              />
-            </label>
-
-            <label className="mt-4 block text-sm">
-              Confirm Password
-              <input
-                required
-                type="password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                autoComplete="new-password"
-                className={fieldClass}
-              />
-            </label>
-          </section>
-
-          <label className="flex items-start gap-3 text-sm text-slate-300">
-            <input
-              required
-              type="checkbox"
-              checked={ageConfirmed}
-              onChange={(e) => setAgeConfirmed(e.target.checked)}
-              className="mt-1 accent-cyan-400"
-            />
-            <span>
-              I confirm that I am at least 18 years old and authorized
-              to register for this paid membership.
-            </span>
-          </label>
-
-          {error && (
-            <p role="alert" className="rounded-lg bg-red-950 p-3 text-sm text-red-300">
-              {error}
+          <div className="bg-slate-800 rounded-xl p-4">
+            <p className="text-slate-300">Selected Membership</p>
+            <p className="text-xl font-bold text-cyan-400">
+              {plan}
             </p>
-          )}
-
-          {message && (
-            <p role="status" className="rounded-lg bg-green-950 p-3 text-sm text-green-300">
-              {message}
+            <p className="text-2xl font-bold mt-2">
+              ${price.toFixed(2)} USD
+              <span className="text-sm text-slate-400">
+                /{billing === "monthly" ? "month" : "year"}
+              </span>
             </p>
-          )}
+          </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-cyan-500 p-4 font-bold text-slate-950 hover:bg-cyan-400 disabled:opacity-60"
+            className="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold p-4 rounded-xl disabled:opacity-50"
           >
-            {loading ? "Creating Account..." : "Create Do-U Account"}
+            {loading ? "Creating Account..." : "Create My Do-U Account"}
           </button>
 
-          <p className="text-center text-sm text-slate-400">
-            Already registered?{" "}
-            <a href="/login" className="font-semibold text-cyan-300">
-              Sign in
-            </a>
-          </p>
+          {message && (
+            <p className="text-center text-cyan-300">
+              {message}
+            </p>
+          )}
         </form>
 
-        <footer className="mt-8 text-center text-xs text-slate-500">
+        <footer className="text-center text-slate-400 text-sm mt-8">
           Do-U Holdings, Inc.
-          <br />
-          One World. One Connection. Endless Possibilities.
+          <p>A Global Connection and Opportunity Ecosystem</p>
+          <p className="mt-2">
+            One World. One Connection. Endless Possibilities.
+          </p>
         </footer>
+
       </div>
     </main>
   );
